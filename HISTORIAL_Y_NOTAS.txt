@@ -173,3 +173,15 @@ VERSIÓN 2.0.4 — 11/11/2026
 
 CORRECCION DE PERSISTENCIA 2.0.4 — 11/11/2026
 Se guarda y restaura la posición C{ronda}-{indice}, la pareja acreditada y el identificador de mesa de encuentros añadidos dinamicamente desde el torneo. Impide perder resultados y estados al volver a entrar en Copa. No modifica Worker ni Liga.
+
+===== VERSIÓN 2.0.4 =====
+- Apertura de Copa directamente en la ronda en curso.
+- Corrección de persistencia: recuperar los resultados y mesas vinculadas dinámicamente al volver a entrar.
+
+===== VERSIÓN 2.0.5 — 24/11/2026 =====
+- Una sola pulsación en «Actualizar datos» recorre desde preliminar a final; tras cada ronda propaga los ganadores acreditados y vincula las nuevas mesas del torneo antes de consultar la ronda siguiente.
+- No vuelve a consultar dentro de la misma actualización una mesa ya consultada; máximo dos consultas simultáneas, con error aislado por mesa.
+- Mantiene en caché local resultados, clasificados, posiciones, estados deportivos y fecha de guardado. Conserva el sistema previo de marcador y los resultados definitivos tableinfos-final.
+- Eliminada la petición externa a Google Fonts; fuentes locales del dispositivo/sistema con alternativas Arial/Impact (sin redistribuir tipografías).
+- Paquete completo para reemplazar contenido del sitio en GitHub, sin herramientas temporales, archivos duplicados ni documentos de pruebas.
+- Validación automatizada local de actualización de varias rondas en una sola pulsación y sintaxis JavaScript; no implica verificación de la página publicada ni de nuevas respuestas reales de BGA.

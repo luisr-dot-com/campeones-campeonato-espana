@@ -619,12 +619,16 @@
       return json;
     }finally{clearTimeout(timer);}
   }
+  // 2.0.5: refrescar el cuadro por rondas, dentro de UNA sola pulsacion.
+  // Tras confirmar una eliminatoria, se propaga su clasificado y se vincula
+  // cualquier nueva mesa antes de consultar la ronda siguiente.
   async function refreshCup({onlyUnverifiedFinals=false}={}){
     const button=$("#refreshCupButton");
     if(!onlyUnverifiedFinals && button?.disabled) return;
     if(!onlyUnverifiedFinals && button){button.disabled=true;button.textContent="Actualizando…";}
-    let fromOverview=0,changed=0,updated=0;
+    let changed=0,updated=0,linked=0;
     let tournamentRows=[];
+    const attempted=new Set(); // Cada mesa se consulta como maximo una vez por pulsacion.
     try {
       const tournamentId=configuredTournamentId();
       const pendingTieWinner=currentRounds.flat().some(m=>m.table && m.status==="finished" &&
@@ -632,28 +636,42 @@
       if((!onlyUnverifiedFinals || pendingTieWinner) && tournamentId){
         try{
           const overview=await cupFetch(`${CUP_WORKER}/?id=${encodeURIComponent(tournamentId)}&includeElo=0&refresh=1`);
-          const rows=overviewRows(overview);
-          tournamentRows=rows;
-          if(rows.length){const summary=synchronizeOverview(rows);fromOverview=summary.changed;}
+          tournamentRows=overviewRows(overview);
         }catch(error){console.warn("Copa: fallo al obtener el cuadro del torneo",error);}
       }
-      const matches=currentRounds.flat().filter(m=>m.table && m.status!=="bye" &&
-        (onlyUnverifiedFinals ? m.status==="finished" && !m.officialFinal : !m.officialFinal));
-      for(let i=0;i<matches.length;i+=2){
-        await Promise.all(matches.slice(i,i+2).map(async match=>{
-          try{
-            // Un estado final solo se acepta desde tableinfos-final; un dato
-            // provisional nunca puede validar ni sobrescribir ese resultado.
-            const detail=await cupFetch(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1`);
-            updated++;
-            if(applySportsPhase(match,detail)) changed++;
-            if(applyValidatedDetail(match,detail)) changed++;
-          }catch(error){console.warn("Copa: error al consultar mesa",match.table,error);}
-        }));
+      // Una ronda puede desbloquear las mesas de todas las siguientes. Por eso
+      // nunca se calcula una lista unica de partidas antes de propagar ganadores.
+      for(let round=0;round<currentRounds.length;round++){
+        changed+=propagateKnownWinners();
+        if(tournamentRows.length){
+          const result=synchronizeOverview(tournamentRows);
+          linked+=result.changed;
+          changed+=applyTournamentWinners(tournamentRows);
+          changed+=propagateKnownWinners();
+          // Aplicar los empates acreditados tambien puede desbloquear mesas.
+          synchronizeOverview(tournamentRows);
+        }
+        const matches=currentRounds[round].filter(m=>m.table && m.status!=="bye" &&
+          (onlyUnverifiedFinals ? m.status==="finished" && !m.officialFinal : !m.officialFinal) &&
+          !attempted.has(String(m.table)));
+        for(let i=0;i<matches.length;i+=2){
+          await Promise.all(matches.slice(i,i+2).map(async match=>{
+            attempted.add(String(match.table));
+            try{
+              // No usar nunca el estado directo para alterar el marcador.
+              // Solo tableinfos-final puede certificar una partida terminada.
+              const detail=await cupFetch(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1`);
+              updated++;
+              if(applySportsPhase(match,detail)) changed++;
+              if(applyValidatedDetail(match,detail)) changed++;
+            }catch(error){console.warn("Copa: error al consultar mesa",match.table,error);}
+          }));
+        }
+        // Resolver ahora esta ronda antes de empezar la siguiente.
+        if(tournamentRows.length) changed+=applyTournamentWinners(tournamentRows);
+        changed+=propagateKnownWinners();
       }
-      const tournamentWinners=applyTournamentWinners(tournamentRows);
-      const propagated=propagateKnownWinners();
-      if(updated || fromOverview || changed || tournamentWinners || propagated) {
+      if(updated || linked || changed){
         saveCupResults();
         render();
       }

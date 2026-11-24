@@ -1,22 +1,24 @@
-# Campeones — Web 2.0.4
+# Campeones — Web 2.0.5
 
-Web estática del Campeonato de España de Campeones, con Liga, Copa, participantes, reglamento, histórico y crónicas.
+Web estática del Campeonato de España de Campeones: Liga, Copa, participantes, reglamento, histórico y crónicas.
 
 ## Publicación
 
-Publicar el contenido de este ZIP en la raíz del proyecto Cloudflare Pages, manteniendo la estructura de carpetas. `index.html` es la entrada. No modificar Workers, KV ni los datos de producción.
+El contenido de este paquete es el contenido completo de la raíz del sitio web de GitHub/Cloudflare Pages. `index.html` es el punto de entrada. Conservar las rutas relativas tal como están. No es necesario cambiar el Worker, KV ni las tareas de crónicas para publicar esta versión.
 
-## Archivos necesarios
+## Estructura
 
-- `index.html`: página principal.
-- `styles.css`: estilos.
-- `app.js`, `copa.js`, `temporadas.js`, `cronicas.js`: lógica de la web.
-- `assets/`: imágenes y recursos gráficos utilizados. Las fuentes Inter y Bebas Neue se cargan mediante Google Fonts.
-- `temporadas/index.json`: índice de temporadas archivadas.
-- `cronicas/index.json`: índice de crónicas; conservar los datos ya publicados si difieren del ZIP.
+- `index.html`, `styles.css`: página y estilos.
+- `app.js`, `copa.js`, `cronicas.js`, `temporadas.js`: lógica de la web.
+- `assets/`: imágenes y trofeos que utiliza la web.
+- `cronicas/index.json`: índice público de crónicas.
+- `temporadas/index.json`: índice de temporadas.
+- `HISTORIAL_Y_NOTAS.txt`: historial de versiones.
 
-## Datos
+## Actualización de Copa
 
-Liga y Copa consultan el Worker de producción existente. Los marcadores oficiales de Copa finalizada proceden de `tableinfos-final`; el clasificado en los empates se obtiene de datos explícitos del torneo o de su presencia acreditada en la ronda siguiente; `sportsState` solo informa de ida/vuelta, periodo y prórroga. Los datos de Copa se conservan localmente en el navegador; el botón «Actualizar datos» consulta el estado actual.
+«Actualizar datos» consulta las eliminatorias por orden de ronda y propaga sus clasificados dentro de una sola operación, de modo que puede descubrir nuevas mesas de rondas posteriores sin nuevas pulsaciones. La información se conserva en el almacenamiento local del navegador. Los resultados finales solo se acreditan mediante `tableinfos-final`; los estados `sportsState` nunca sustituyen el marcador.
 
-Consultar `HISTORIAL_Y_NOTAS.txt` para el registro unificado de revisiones.
+## Recursos tipográficos
+
+Esta distribución no consulta Google Fonts ni otros servidores de tipografías. Usa Inter y Bebas Neue si ya están instaladas localmente y las alternativas de sistema Arial/Impact en caso contrario, por lo que la apariencia puede variar ligeramente entre dispositivos.

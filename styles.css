@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap");
+/* 2.0.5: fuentes locales del sistema, sin consultas a Google Fonts.
+   Inter y Bebas Neue se utilizan si ya estan instaladas en el dispositivo;
+   Arial/Impact mantienen el aspecto cuando no estan disponibles. */
 
 :root{
   --ink:#10202f;
