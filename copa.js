@@ -136,7 +136,7 @@
 
   function showCurrentCupRound() {
     const round = currentCupRound();
-    earlierRoundsExpanded = round < Math.max(0, currentRounds.length - 3);
+    earlierRoundsExpanded = round < Math.max(0, currentRounds.length - 4);
     render();
     // Tras hacer visible la pagina, medir la posicion real de la columna.
     requestAnimationFrame(() => {
@@ -152,7 +152,7 @@
     if (!host) return;
     if (!rounds.length) {host.innerHTML='<div class="cup-archive-empty">El cuadro histórico de esta temporada todavía no está disponible.</div>';return;}
     const compact = !archived && !earlierRoundsExpanded;
-    const firstRound = compact ? Math.max(0, rounds.length - 3) : 0;
+    const firstRound = compact ? Math.max(0, rounds.length - 4) : 0;
     host.classList.toggle("cup-bracket-compact", compact);
     host.innerHTML=`<svg class="cup-connectors" aria-hidden="true"></svg>${rounds.slice(firstRound).map((round,offset) => {
       const r=firstRound+offset;
@@ -238,8 +238,8 @@
       render();
       const scroll=$("#cupBracketScroll");
       if (scroll) {
-        // La vista compacta vuelve siempre a cuartos/semis/final.
-        // En expandido se empieza por las eliminatorias anteriores.
+        // La fase final muestra octavos, cuartos, semifinales y final.
+        // La vista de rondas anteriores conserva todas sus columnas.
         scroll.scrollTo({left:0,top:0,behavior:"instant"});
       }
     }

@@ -185,3 +185,10 @@ Se guarda y restaura la posición C{ronda}-{indice}, la pareja acreditada y el i
 - Eliminada la petición externa a Google Fonts; fuentes locales del dispositivo/sistema con alternativas Arial/Impact (sin redistribuir tipografías).
 - Paquete completo para reemplazar contenido del sitio en GitHub, sin herramientas temporales, archivos duplicados ni documentos de pruebas.
 - Validación automatizada local de actualización de varias rondas en una sola pulsación y sintaxis JavaScript; no implica verificación de la página publicada ni de nuevas respuestas reales de BGA.
+
+
+VERSION 2.0.6 (28/11/2026)
+- La fase final de Copa presenta Octavos, Cuartos, Semifinales y Final (4 columnas).
+- La vista de rondas anteriores sigue mostrando el cuadro completo de la version 2.0.5, incluyendo Octavos.
+- Boton de navegacion movido del lateral izquierdo a la barra superior junto a Actualizar datos.
+- Sin cambios en marcadores, actualizacion, persistencia, clasificados ni Worker.

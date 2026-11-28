@@ -1,4 +1,4 @@
-# Campeones — Web 2.0.5
+# Campeones — Web 2.0.6
 
 Web estática del Campeonato de España de Campeones: Liga, Copa, participantes, reglamento, histórico y crónicas.
 
