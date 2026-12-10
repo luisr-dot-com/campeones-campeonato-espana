@@ -192,3 +192,5 @@ VERSION 2.0.6 (28/11/2026)
 - La vista de rondas anteriores sigue mostrando el cuadro completo de la version 2.0.5, incluyendo Octavos.
 - Boton de navegacion movido del lateral izquierdo a la barra superior junto a Actualizar datos.
 - Sin cambios en marcadores, actualizacion, persistencia, clasificados ni Worker.
+
+2.0.7 — Gestión de errores de actualización en Copa: hasta dos reintentos en fallos temporales; aviso al usuario de mesas fallidas; conservación de datos guardados. Sin cambios en Worker ni en lógica deportiva.

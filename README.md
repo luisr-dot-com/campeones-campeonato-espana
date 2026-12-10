@@ -1,4 +1,4 @@
-# Campeones — Web 2.0.6
+# Campeones — Web 2.0.7
 
 Web estática del Campeonato de España de Campeones: Liga, Copa, participantes, reglamento, histórico y crónicas.
 
@@ -17,7 +17,7 @@ El contenido de este paquete es el contenido completo de la raíz del sitio web 
 
 ## Actualización de Copa
 
-«Actualizar datos» consulta las eliminatorias por orden de ronda y propaga sus clasificados dentro de una sola operación, de modo que puede descubrir nuevas mesas de rondas posteriores sin nuevas pulsaciones. La información se conserva en el almacenamiento local del navegador. Los resultados finales solo se acreditan mediante `tableinfos-final`; los estados `sportsState` nunca sustituyen el marcador.
+«Actualizar datos» consulta las eliminatorias por orden de ronda y propaga sus clasificados dentro de una sola operación, de modo que puede descubrir nuevas mesas de rondas posteriores sin nuevas pulsaciones. La información se conserva en el almacenamiento local del navegador. Los errores temporales de consulta se reintentan hasta dos veces y los fallos restantes se indican bajo el botón, sin borrar datos guardados. Los resultados finales solo se acreditan mediante `tableinfos-final`; los estados `sportsState` nunca sustituyen el marcador.
 
 ## Recursos tipográficos
 

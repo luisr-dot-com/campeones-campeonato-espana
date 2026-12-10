@@ -613,11 +613,40 @@
     const timer=setTimeout(()=>controller.abort(),20000);
     try{
       const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
-      if(!response.ok) throw new Error(`HTTP ${response.status}`);
+      if(!response.ok){
+        const error=new Error(`HTTP ${response.status}`);
+        error.retryable=response.status===429 || response.status>=500;
+        throw error;
+      }
       const json=await response.json();
-      if(String(json?.status)==="0") throw new Error(json?.error || "El Worker no ha podido recuperar datos");
+      if(String(json?.status)==="0"){
+        const error=new Error(json?.error || "El Worker no ha podido recuperar datos");
+        // BGA puede responder HTTP 200 con status:0 ante errores de servicio.
+        const code=String(json?.code ?? "");
+        error.retryable=code!=="806";
+        throw error;
+      }
       return json;
     }finally{clearTimeout(timer);}
+  }
+  async function cupFetchWithRetry(url){
+    let lastError;
+    for(let attempt=0;attempt<3;attempt++){
+      try{return await cupFetch(url);}
+      catch(error){
+        lastError=error;
+        if(error?.retryable===false || attempt===2) break;
+        // Solo dos reintentos y espera progresiva; no bombardear BGA.
+        await new Promise(resolve=>setTimeout(resolve,600*(attempt+1)));
+      }
+    }
+    throw lastError;
+  }
+  function showCupRefreshFeedback(message,isError=false){
+    const el=$("#cupRefreshFeedback");
+    if(!el)return;
+    el.textContent=message;
+    el.classList.toggle("has-errors",isError);
   }
   // 2.0.5: refrescar el cuadro por rondas, dentro de UNA sola pulsacion.
   // Tras confirmar una eliminatoria, se propaga su clasificado y se vincula
@@ -628,6 +657,9 @@
     if(!onlyUnverifiedFinals && button){button.disabled=true;button.textContent="Actualizando…";}
     let changed=0,updated=0,linked=0;
     let tournamentRows=[];
+    let overviewFailed=false;
+    const failedTables=[];
+    if(!onlyUnverifiedFinals) showCupRefreshFeedback("Consultando todas las rondas…");
     const attempted=new Set(); // Cada mesa se consulta como maximo una vez por pulsacion.
     try {
       const tournamentId=configuredTournamentId();
@@ -635,9 +667,9 @@
         hasScore(m) && m.score[0]===m.score[1] && !m.officialTournamentWinner);
       if((!onlyUnverifiedFinals || pendingTieWinner) && tournamentId){
         try{
-          const overview=await cupFetch(`${CUP_WORKER}/?id=${encodeURIComponent(tournamentId)}&includeElo=0&refresh=1`);
+          const overview=await cupFetchWithRetry(`${CUP_WORKER}/?id=${encodeURIComponent(tournamentId)}&includeElo=0&refresh=1`);
           tournamentRows=overviewRows(overview);
-        }catch(error){console.warn("Copa: fallo al obtener el cuadro del torneo",error);}
+        }catch(error){overviewFailed=true;console.warn("Copa: fallo al obtener el cuadro del torneo",error);}
       }
       // Una ronda puede desbloquear las mesas de todas las siguientes. Por eso
       // nunca se calcula una lista unica de partidas antes de propagar ganadores.
@@ -660,11 +692,11 @@
             try{
               // No usar nunca el estado directo para alterar el marcador.
               // Solo tableinfos-final puede certificar una partida terminada.
-              const detail=await cupFetch(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1`);
+              const detail=await cupFetchWithRetry(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1`);
               updated++;
               if(applySportsPhase(match,detail)) changed++;
               if(applyValidatedDetail(match,detail)) changed++;
-            }catch(error){console.warn("Copa: error al consultar mesa",match.table,error);}
+            }catch(error){failedTables.push(String(match.table));console.warn("Copa: error al consultar mesa",match.table,error);}
           }));
         }
         // Resolver ahora esta ronda antes de empezar la siguiente.
@@ -675,6 +707,16 @@
         saveCupResults();
         render();
       }
+      if(!onlyUnverifiedFinals){
+        const failures=failedTables.length+(overviewFailed?1:0);
+        const summary=`${updated} partido(s) consultados`;
+        showCupRefreshFeedback(failures
+          ? `${summary} · ${failedTables.length} mesa(s) con error${overviewFailed ? " · sin datos nuevos del torneo" : ""}. Se conservan los resultados guardados.`
+          : `${summary} · actualización completada`,failures>0);
+      }
+    }catch(error){
+      if(!onlyUnverifiedFinals) showCupRefreshFeedback("No se pudo completar la actualización. Se conservan los datos guardados.",true);
+      throw error;
     }finally{
       if(!onlyUnverifiedFinals && button){button.disabled=false;button.textContent="Actualizar datos";}
     }

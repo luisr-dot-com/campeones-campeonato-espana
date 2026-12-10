@@ -1885,3 +1885,8 @@ body[data-competition="cup"] .cup-bracket-compact .cup-match-slot{min-height:0}
 body[data-competition="cup"] .cup-sync{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 body[data-competition="cup"] .cup-sync small{display:block;font-size:11px;color:#59768a;padding-left:6px}
 body[data-competition="cup"] .cup-rounds-toggle.expanded .cup-rounds-toggle-arrow{transform:none}
+
+/* 2.0.7: informar de consultas parciales sin reemplazar la fecha guardada. */
+body[data-competition="cup"] #cupRefreshFeedback{color:#526b7e;max-width:520px;line-height:1.35}
+body[data-competition="cup"] #cupRefreshFeedback:empty{display:none}
+body[data-competition="cup"] #cupRefreshFeedback.has-errors{color:#9a4b20;font-weight:650}
