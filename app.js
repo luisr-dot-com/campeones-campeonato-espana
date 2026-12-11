@@ -277,7 +277,7 @@ function renderStandings() {
   }
   const rows = standings(activeDivision);
   if (!leagueData[String(activeDivision)].length) {
-    document.querySelector("#standingsTable tbody").innerHTML = `<tr><td colspan="10" class="archive-empty">Temporada 2 · pulsa «Actualizar datos» para cargar los participantes de esta división desde BGA.</td></tr>`;
+    document.querySelector("#standingsTable tbody").innerHTML = `<tr><td colspan="10" class="archive-empty">Temporada 2 sin comenzar.</td></tr>`;
     return;
   }
   const lastDivision = Object.keys(divisions).length;
@@ -342,7 +342,7 @@ function renderCalendar() {
   const el = document.querySelector("#calendarRounds");
   const totalRounds = schedule(divisionPlayers(activeDivision)).length;
   if (!totalRounds) {
-    el.innerHTML = `<div class="archive-empty">Los emparejamientos de T2 se mostrarán al actualizar esta división desde BGA.</div>`;
+    el.innerHTML = `<div class="archive-empty">Los emparejamientos de T2 se mostrarán al comenzar el torneo.</div>`;
     return;
   }
   const connected = Boolean(tournamentByDivision[activeDivision]);
@@ -531,8 +531,8 @@ function renderChampionship() {
     const sync = ensureSyncBox();
     sync.hidden = false;
     sync.innerHTML = '<small class="bga-updated">Temporada 2 · pendiente de creación de los torneos de Liga</small>';
-    document.querySelector("#standingsTable tbody").innerHTML = '<tr><td colspan="10" class="archive-empty">Temporada 2 en preparación. Consulta la clasificación definitiva de T1 en Histórico.</td></tr>';
-    document.querySelector("#calendarRounds").innerHTML = '<div class="archive-empty">El calendario de la Temporada 2 todavía no está disponible.</div>';
+    document.querySelector("#standingsTable tbody").innerHTML = '<tr><td colspan="10" class="archive-empty">Temporada 2 sin comenzar.</td></tr>';
+    document.querySelector("#calendarRounds").innerHTML = '<div class="archive-empty">Los emparejamientos de T2 se mostrarán al comenzar el torneo.</div>';
     return;
   }
   renderDivisionTabs();
