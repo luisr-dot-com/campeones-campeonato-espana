@@ -126,6 +126,13 @@
     </section>`).join("");
   }
 
+  function setHistoryTheme() {
+    const page = document.querySelector("#historyPage");
+    if (!page) return;
+    for (let d=1;d<=6;d++) page.classList.remove(`division-theme-${d}`);
+    page.classList.add(`division-theme-${historyDivision}`);
+  }
+
   function renderHistoryDivisionTabs() {
     const host = document.querySelector("#historyDivisionTabs");
     if (!host) return;
@@ -134,6 +141,7 @@
     host.innerHTML = keys.map(division => `<button type="button" class="division-tab ${division === historyDivision ? "active" : ""}" data-history-division="${division}">${division}ª División</button>`).join("");
     host.querySelectorAll("[data-history-division]").forEach(button => button.addEventListener("click", () => {
       historyDivision = Number(button.dataset.historyDivision);
+      setHistoryTheme();
       renderHistoryDivisionTabs();
       renderLeagueStandings(historyDivision);
       renderLeagueCalendar(historyDivision);
@@ -176,6 +184,8 @@
     if (historyCompetition === "league") {
       const keys = Object.keys(selectedArchive()?.league?.divisions || {}).map(Number).sort((a,b) => a-b);
       if (!keys.includes(historyDivision)) historyDivision = keys[0] || 1;
+      if (title) title.textContent = `Histórico de Liga · Temporada ${selected}`;
+      setHistoryTheme();
       renderHistoryDivisionTabs();
       renderLeagueStandings(historyDivision);
       renderLeagueCalendar(historyDivision);

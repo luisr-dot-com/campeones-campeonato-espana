@@ -1,28 +1,6 @@
-const leagueData = {
-  "1": [
-    {name:"genzotto_"},{name:"L1b3rty"},{name:"pmp"},{name:"Turrutu"},
-    {name:"Amilca"},{name:"NausicaaValle"},{name:"Alruhi"},{name:"Zaoras"}
-  ],
-  "2": [
-    {name:"Membarak"},{name:"alcapa7"},{name:"Galadan_"},{name:"David-CT"},
-    {name:"javi_onetti"},{name:"Jaime_2386"},{name:"Murciegalo100"},{name:"Mareal"}
-  ],
-  "3": [
-    {name:"Kastiel"},{name:"Mitxelino"},{name:"alvarito_rip"},{name:"Cristian Alarcón"},
-    {name:"Jersan"},{name:"Stoicakovic"},{name:"Belce84_"},{name:"SaKio"}
-  ],
-  "4": [
-    {name:"riribar"},{name:"Azzipp"},{name:"DaniMassaro"},{name:"Rob Avi"},
-    {name:"TonioBanana"},{name:"Sempresereno"},{name:"Serranito_Deluxe"},{name:"Jbcaturla"}
-  ],
-  "5": [
-    {name:"Rob3r"},{name:"Pysic"},{name:"Calajan"},{name:"Datoro79"},
-    {name:"Pocke11"},{name:"Santi21gc"},{name:"javimuzzic"},{name:"Radikalgyn"}
-  ],
-  "6": [
-    {name:"Rafajam86"},{name:"Torcuatoonorato"},{name:"merifa"},{name:"Oreo1988"},{name:"Sergio_raijin"}
-  ]
-};
+const leagueData = Object.fromEntries(
+  [1,2,3,4,5,6].map(division => [String(division), []])
+);
 
 // Nombres de equipo vigentes (actualización 08/10/2026 · web v1.52).
 const teamNamesRaw = {
@@ -102,8 +80,15 @@ divisions[2].name = "2ª División";
 divisions[3].name = "3ª División";
 
 const WORKER_URL = "https://campeones-bga-api.luis-rosaperez.workers.dev";
-// T2 no iniciada: no reutilizar los seis torneos BGA de T1.
-const tournamentByDivision = {};
+// Temporada 2: torneos oficiales aportados por el organizador (divisiones 1–6).
+const tournamentByDivision = {
+  1: "636009",
+  2: "636014",
+  3: "636019",
+  4: "636020",
+  5: "636021",
+  6: "636158",
+};
 
 const liveState = Object.fromEntries(
   Object.keys(leagueData).map(div => [Number(div), {
@@ -281,7 +266,7 @@ function renderDivisionTabs() {
   host.querySelectorAll(".division-tab").forEach(b => b.onclick = () => {
     activeDivision = Number(b.dataset.division);
     renderChampionship();
-    maybeLoadLiveDivision(activeDivision);
+    // Sin consultas automáticas a BGA al cambiar de división.
   });
 }
 
@@ -291,6 +276,10 @@ function renderStandings() {
     return;
   }
   const rows = standings(activeDivision);
+  if (!leagueData[String(activeDivision)].length) {
+    document.querySelector("#standingsTable tbody").innerHTML = `<tr><td colspan="10" class="archive-empty">Temporada 2 · pulsa «Actualizar datos» para cargar los participantes de esta división desde BGA.</td></tr>`;
+    return;
+  }
   const lastDivision = Object.keys(divisions).length;
   document.querySelector("#standingsTable tbody").innerHTML = rows.map((p,i) => {
     const promoted = activeDivision === 1 ? i === 0 : i < 2;
@@ -352,6 +341,10 @@ function renderCalendar() {
   }
   const el = document.querySelector("#calendarRounds");
   const totalRounds = schedule(divisionPlayers(activeDivision)).length;
+  if (!totalRounds) {
+    el.innerHTML = `<div class="archive-empty">Los emparejamientos de T2 se mostrarán al actualizar esta división desde BGA.</div>`;
+    return;
+  }
   const connected = Boolean(tournamentByDivision[activeDivision]);
 
   function renderGame(a, b, roundFinished=false, match = dynamicMatch(activeDivision, a, b)) {
@@ -420,7 +413,7 @@ function updateDivisionBanner() {
   title.textContent = divisions[activeDivision].name;
   const seasonLabel = document.createElement("span");
   seasonLabel.className = "season-label";
-  seasonLabel.textContent = ` - temporada ${window.CampeonesTemporadas?.selectedSeason() || window.CampeonesCronicas.season}`;
+  seasonLabel.textContent = ` - temporada ${window.CampeonesTemporadas?.currentSeason() || window.CampeonesCronicas.season}`;
   title.append(seasonLabel);
 
   const lastDivision = Object.keys(divisions).length;
@@ -449,6 +442,11 @@ function renderParticipants() {
       });
     });
   });
+
+  if (!rows.length) {
+    document.querySelector("#allParticipants").innerHTML = `<div class="archive-empty">Pulsa «Actualizar datos» en cada división de Liga para cargar sus participantes desde BGA.</div>`;
+    return;
+  }
 
   // ELO conocido de mayor a menor. Los jugadores cuya división todavía no
   // está conectada a BGA quedan al final hasta que incorporemos su torneo.
@@ -786,9 +784,10 @@ async function mapLimit(items, limit, worker) {
 // =====================================================
 // v1.52 · ESTADO PERSISTENTE EN EL NAVEGADOR
 // =====================================================
-const LOCAL_SNAPSHOT_KEY = "campeones-state-v29";
+const LOCAL_SNAPSHOT_KEY = "campeones-league-t2-state-v1";
 let clientSnapshot = {
   schemaVersion: 1,
+  season: 2,
   savedAt: null,
   divisions: {},
   elo: {}
@@ -820,6 +819,7 @@ function normalizeSnapshotMatchEntry(entry) {
 function persistLocalSnapshot() {
   try {
     clientSnapshot.savedAt = new Date().toISOString();
+    clientSnapshot.season = 2;
     localStorage.setItem(LOCAL_SNAPSHOT_KEY, JSON.stringify(clientSnapshot));
   } catch (error) {
     console.warn("No se pudo guardar el estado local", error);
@@ -831,7 +831,7 @@ function readLocalSnapshot() {
     const raw = localStorage.getItem(LOCAL_SNAPSHOT_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || Number(parsed.schemaVersion) !== 1) return null;
+    if (!parsed || Number(parsed.schemaVersion) !== 1 || Number(parsed.season) !== 2) return null;
     return parsed;
   } catch {
     return null;
@@ -947,6 +947,7 @@ function hydrateSnapshot(snapshot) {
   if (!snapshot) return;
   clientSnapshot = {
     schemaVersion: 1,
+    season: 2,
     savedAt: snapshot.savedAt || snapshot.generatedAt || null,
     divisions: snapshot.divisions || {},
     elo: snapshot.elo || {}
@@ -1000,7 +1001,9 @@ async function bootstrapSavedData() {
   // de Cloudflare. Esta llamada NO consulta BGA.
   try {
     const cloud = await fetchJson(`${WORKER_URL}/?snapshot=1`, 12000);
-    if (snapshotHasUsefulData(cloud)) {
+    // La versión 2.1 del Worker publica exclusivamente los seis torneos de T2.
+    // Versiones antiguas carecen de esta marca: nunca incorporarlas a Liga T2.
+    if (Number(cloud?.leagueSeason) === 2 && snapshotHasUsefulData(cloud)) {
       hydrateSnapshot(cloud);
       persistLocalSnapshot();
     }
@@ -1102,6 +1105,7 @@ async function loadDivisionLiveData(div, force=false) {
       renderCalendar();
       renderSyncStatus();
     }
+    renderParticipants();
 
     function replaceMatch(updated) {
       const key = matchKey(updated);

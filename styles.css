@@ -549,8 +549,8 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 .section-heading{margin-bottom:10px!important}.section-heading h2{font-size:48px!important}.section-heading .eyebrow{margin-bottom:2px!important}
 .legend{margin-bottom:10px!important}
 .table-wrap,.calendar-round{background:rgba(255,255,255,.88)!important;backdrop-filter:blur(2px)}
-#standingsTable tbody td{background:rgba(255,255,255,.79)}
-#standingsTable tbody tr:nth-child(even) td{background:rgba(245,249,252,.82)}
+:is(#standingsTable,#historyStandingsTable) tbody td{background:rgba(255,255,255,.79)}
+:is(#standingsTable,#historyStandingsTable) tbody tr:nth-child(even) td{background:rgba(245,249,252,.82)}
 
 /* Apply the selected division to the whole championship, not only its banner. */
 #championshipPage.division-theme-1{--division-accent:#f0c24b;--division-deep:#0b5b9e;--character-image:url("assets/division-1.jpg")}
@@ -666,11 +666,11 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
   backdrop-filter:blur(3px)!important;
   box-shadow:0 12px 28px rgba(4,37,72,.11)!important;
 }
-#standingsTable thead th{
+:is(#standingsTable,#historyStandingsTable) thead th{
   background:linear-gradient(rgba(8,78,139,.96),rgba(5,54,98,.96))!important;
 }
-#standingsTable tbody td{background:rgba(255,255,255,.72)!important}
-#standingsTable tbody tr:nth-child(even) td{background:rgba(241,247,251,.76)!important}
+:is(#standingsTable,#historyStandingsTable) tbody td{background:rgba(255,255,255,.72)!important}
+:is(#standingsTable,#historyStandingsTable) tbody tr:nth-child(even) td{background:rgba(241,247,251,.76)!important}
 .calendar-round{
   background:rgba(255,255,255,.74)!important;
   backdrop-filter:blur(3px)!important;
@@ -800,10 +800,10 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
   background:rgba(255,255,255,.73)!important;
   backdrop-filter:blur(1.4px)!important;
 }
-#standingsTable tbody td{
+:is(#standingsTable,#historyStandingsTable) tbody td{
   background:rgba(255,255,255,.69)!important;
 }
-#standingsTable tbody tr:nth-child(even) td{
+:is(#standingsTable,#historyStandingsTable) tbody tr:nth-child(even) td{
   background:rgba(241,247,251,.72)!important;
 }
 .calendar-round{
@@ -897,8 +897,8 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 }
 
 /* En clasificación la columna principal representa equipos */
-#standingsTable th:nth-child(2),
-#standingsTable td:nth-child(2){
+:is(#standingsTable,#historyStandingsTable) th:nth-child(2),
+:is(#standingsTable,#historyStandingsTable) td:nth-child(2){
   min-width:220px;
 }
 
@@ -959,10 +959,10 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
   background:rgba(255,255,255,.67)!important;
   backdrop-filter:blur(.8px)!important;
 }
-#standingsTable tbody td{
+:is(#standingsTable,#historyStandingsTable) tbody td{
   background:rgba(255,255,255,.65)!important;
 }
-#standingsTable tbody tr:nth-child(even) td{
+:is(#standingsTable,#historyStandingsTable) tbody tr:nth-child(even) td{
   background:rgba(241,247,251,.68)!important;
 }
 
@@ -1080,8 +1080,8 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
   background-position:center,-185px 142px!important;
 }
 .table-wrap{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(.4px)!important}
-#standingsTable tbody td{background:rgba(255,255,255,.61)!important}
-#standingsTable tbody tr:nth-child(even) td{background:rgba(241,247,251,.64)!important}
+:is(#standingsTable,#historyStandingsTable) tbody td{background:rgba(255,255,255,.61)!important}
+:is(#standingsTable,#historyStandingsTable) tbody tr:nth-child(even) td{background:rgba(241,247,251,.64)!important}
 .calendar-round{background:rgba(255,255,255,.64)!important}
 .match-card{background:rgba(255,255,255,.77)!important}
 
@@ -1138,11 +1138,11 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 @media(max-width:700px){
   .bga-sync{align-items:flex-start;flex-direction:column}
 }
-\n\n/* ===== V15 · jornadas BGA + ELO ===== */\n.elo-cell{font-weight:900;color:#0b4f8f;white-space:nowrap}\n.round-pending{\n  display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 18px;\n  border:1px dashed #b7c8d7;border-radius:9px;background:rgba(247,250,252,.82);\n  color:#64788b;font-size:13px;font-weight:800;text-align:center;letter-spacing:.01em\n}\n.round-error{border-color:#e5b4b4;background:#fff5f5;color:#9b4141}\n.round-awaiting{opacity:.92}\n#standingsTable th:nth-child(3),#standingsTable td:nth-child(3){text-align:center}\n@media(max-width:700px){\n  #standingsTable{min-width:760px}\n  .round-pending{min-height:54px}\n}\n
+\n\n/* ===== V15 · jornadas BGA + ELO ===== */\n.elo-cell{font-weight:900;color:#0b4f8f;white-space:nowrap}\n.round-pending{\n  display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 18px;\n  border:1px dashed #b7c8d7;border-radius:9px;background:rgba(247,250,252,.82);\n  color:#64788b;font-size:13px;font-weight:800;text-align:center;letter-spacing:.01em\n}\n.round-error{border-color:#e5b4b4;background:#fff5f5;color:#9b4141}\n.round-awaiting{opacity:.92}\n:is(#standingsTable,#historyStandingsTable) th:nth-child(3),:is(#standingsTable,#historyStandingsTable) td:nth-child(3){text-align:center}\n@media(max-width:700px){\n  :is(#standingsTable,#historyStandingsTable){min-width:760px}\n  .round-pending{min-height:54px}\n}\n
 
 /* ===== V16 · estado coherente + ELO en participantes ===== */
 /* La clasificación no muestra ELO: el ELO pertenece al directorio de participantes. */
-#standingsTable{min-width:700px}
+:is(#standingsTable,#historyStandingsTable){min-width:700px}
 
 /* Encabezado de Participantes reforzado: siempre visible. */
 .participants-table thead{
@@ -1216,9 +1216,9 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 }
 
 /* Nombres de equipo siempre alineados con el encabezado Equipo. */
-#standingsTable th:nth-child(2),
-#standingsTable td:nth-child(2),
-#standingsTable .player-name,
+:is(#standingsTable,#historyStandingsTable) th:nth-child(2),
+:is(#standingsTable,#historyStandingsTable) td:nth-child(2),
+:is(#standingsTable,#historyStandingsTable) .player-name,
 .participants-table th:first-child,
 .participants-table td:first-child,
 .participants-table .team-name{
@@ -1228,7 +1228,7 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 /* Etiqueta discreta para equipos cuyo partido sigue en curso.
    Se mantiene dentro de la columna EQUIPO, separada del nombre y centrada
    aproximadamente en la zona libre antes de PJ. */
-#standingsTable .player-name{
+:is(#standingsTable,#historyStandingsTable) .player-name{
   position:relative;
 }
 .standings-team{
@@ -1362,7 +1362,7 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 .assigned-score-mark { font-size: .65em; margin-left: 2px; vertical-align: super; }
 
 /* v1.54: usuario BGA debajo del equipo en la clasificación. */
-#standingsTable .standings-player{
+:is(#standingsTable,#historyStandingsTable) .standings-player{
   display:block;
   margin-top:3px;
   font-size:11px;
@@ -1458,8 +1458,8 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 /* v1.55: menos espacio antes del calendario y fila de jornada de 64 px. */
 #clasificacion{padding-bottom:12px!important}
 #calendario.calendar-section{padding-top:12px!important}
-#calendarRounds .calendar-round{padding-top:0!important}
-#calendarRounds .calendar-round h3{
+:is(#calendarRounds,#historyCalendarRounds) .calendar-round{padding-top:0!important}
+:is(#calendarRounds,#historyCalendarRounds) .calendar-round h3{
   display:flex;
   align-items:center;
   min-height:64px;
@@ -1481,9 +1481,9 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 }
 
 /* v1.6: estado más ancho, crónicas y temporada actual. */
-#standingsTable thead th{padding:11px 14px}
-#standingsTable tbody td{padding:11px 14px}
-#standingsTable .standings-player{margin-top:2px}
+:is(#standingsTable,#historyStandingsTable) thead th{padding:11px 14px}
+:is(#standingsTable,#historyStandingsTable) tbody td{padding:11px 14px}
+:is(#standingsTable,#historyStandingsTable) .standings-player{margin-top:2px}
 .league-hero #divisionBannerTitle .season-label{
   font-family:Inter,Arial,sans-serif;
   font-size:.55em;
@@ -1491,13 +1491,13 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
   text-transform:none;
   white-space:nowrap;
 }
-#calendarRounds .match-card{
+:is(#calendarRounds,#historyCalendarRounds) .match-card{
   grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) minmax(210px,max-content)!important;
   min-height:56px;
   padding:6px 12px!important;
 }
-#calendarRounds .calendar-round h3{min-height:56px}
-#calendarRounds .match-status{
+:is(#calendarRounds,#historyCalendarRounds) .calendar-round h3{min-height:56px}
+:is(#calendarRounds,#historyCalendarRounds) .match-status{
   min-width:0;
   white-space:normal;
   overflow-wrap:anywhere;
@@ -1593,10 +1593,6 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 .history-empty{padding:44px 24px;border:1px dashed #b9cbd8;border-radius:10px;background:#fff;color:#61788a;text-align:center;font-weight:800}
 .history-empty[hidden],#historyLeagueContent[hidden],#historyCupContent[hidden]{display:none!important}
 .history-division-tabs{margin-bottom:20px}
-#historyStandingsTable{width:100%;border-collapse:collapse;background:white}
-#historyStandingsTable thead{background:linear-gradient(#0d579d,#083e78);color:#fff;border-bottom:4px solid #ffd12f}
-#historyStandingsTable th,#historyStandingsTable td{padding:11px 14px;text-align:center;border-bottom:1px solid #e6edf2}
-#historyStandingsTable th:nth-child(2),#historyStandingsTable td:nth-child(2){text-align:left}
 .history-cup-shell{max-width:1440px}
 .history-bracket-help{margin:0 0 10px;color:#61788a;font-size:12px}
 
@@ -1643,8 +1639,8 @@ table thead th{background:linear-gradient(var(--division-deep),#07345e)!importan
 .chronicle-body p{font-size:16px;line-height:1.8;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}
 body:has(.chronicle-dialog[open]){overflow:hidden}
 @media(max-width:700px){
-  #calendarRounds .match-card{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important}
-  #calendarRounds .match-status{grid-column:1/-1}
+  :is(#calendarRounds,#historyCalendarRounds) .match-card{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important}
+  :is(#calendarRounds,#historyCalendarRounds) .match-status{grid-column:1/-1}
   .chronicle-dialog{padding:0 18px 20px}
   .chronicle-dialog h2{font-size:29px}
   .chronicle-body p{font-size:15px;line-height:1.7}
@@ -1890,3 +1886,16 @@ body[data-competition="cup"] .cup-rounds-toggle.expanded .cup-rounds-toggle-arro
 body[data-competition="cup"] #cupRefreshFeedback{color:#526b7e;max-width:520px;line-height:1.35}
 body[data-competition="cup"] #cupRefreshFeedback:empty{display:none}
 body[data-competition="cup"] #cupRefreshFeedback.has-errors{color:#9a4b20;font-weight:650}
+
+/* 2.1.2 - Histórico de Liga: mismos componentes/medidas que Liga activa. */
+#historyPage.history-page{--division-accent:#f0c24b;--division-deep:#0b5b9e;--character-image:url("assets/division-1.jpg");}
+#historyPage .history-page-content.championship-shell{margin-bottom:42px!important;}
+#historyPage .history-division-tabs{margin-bottom:8px!important;}
+#historyPage :is(#historyStandingsTable,#standingsTable) .standings-team{display:block;}
+#historyPage .history-hero{border-bottom:4px solid var(--division-accent);}
+#historyPage .history-season-controls{position:relative;z-index:2;}
+#historyPage .history-season-controls label{font-size:12px;}
+#historyPage :is(#historyStandingsTable) .standings-player{display:block;}
+#historyPage .calendar-section{padding-top:12px!important;}
+#historyPage :is(#historyCalendarRounds) .calendar-round h3{margin-bottom:8px;}
+#historyPage .section-note{font-size:12px;color:#577188;padding:0 6px;}
