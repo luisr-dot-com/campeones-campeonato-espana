@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "campeones-data-2026-12-11.json",
+  "sourceSha256": "26c4f282417fce9a9fd527f4c61746f57b0cbb9001a7dc1d44bfc2b2839e4bd9",
+  "snapshotGeneratedAt": "2026-12-11T11:17:21.318Z",
+  "leagueSeason": 1,
+  "cupSeason": "1 (en curso, sin archivar)",
+  "leagueT2Status": "sin torneos configurados",
+  "totalGames": 155,
+  "totalAssignedByTime": 28,
+  "divisions": [
+    {
+      "division": 1,
+      "players": 8,
+      "rounds": 7,
+      "games": 28,
+      "assignedByTime": 1,
+      "champion": "REAL SOCIEDAD",
+      "championPlayer": "pmp",
+      "championPoints": 16
+    },
+    {
+      "division": 2,
+      "players": 8,
+      "rounds": 7,
+      "games": 28,
+      "assignedByTime": 2,
+      "champion": "REAL DREAMS",
+      "championPlayer": "David-CT",
+      "championPoints": 17
+    },
+    {
+      "division": 3,
+      "players": 8,
+      "rounds": 7,
+      "games": 28,
+      "assignedByTime": 1,
+      "champion": "Esteagua de Solares",
+      "championPlayer": "mitxelino",
+      "championPoints": 16
+    },
+    {
+      "division": 4,
+      "players": 8,
+      "rounds": 7,
+      "games": 28,
+      "assignedByTime": 3,
+      "champion": "Banana FC",
+      "championPlayer": "TonioBanana",
+      "championPoints": 18
+    },
+    {
+      "division": 5,
+      "players": 8,
+      "rounds": 7,
+      "games": 28,
+      "assignedByTime": 17,
+      "champion": "Furano FC",
+      "championPlayer": "Calajan777",
+      "championPoints": 19
+    },
+    {
+      "division": 6,
+      "players": 6,
+      "rounds": 5,
+      "games": 15,
+      "assignedByTime": 4,
+      "champion": "Wakabayashi's",
+      "championPlayer": "javiblancosinger",
+      "championPoints": 12
+    }
+  ]
+}

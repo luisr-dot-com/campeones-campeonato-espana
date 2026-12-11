@@ -102,17 +102,11 @@ divisions[2].name = "2ª División";
 divisions[3].name = "3ª División";
 
 const WORKER_URL = "https://campeones-bga-api.luis-rosaperez.workers.dev";
-const tournamentByDivision = {
-  1: "608407",
-  2: "608411",
-  3: "608412",
-  4: "608414",
-  5: "608415",
-  6: "608416"
-};
+// T2 no iniciada: no reutilizar los seis torneos BGA de T1.
+const tournamentByDivision = {};
 
 const liveState = Object.fromEntries(
-  Object.keys(tournamentByDivision).map(div => [Number(div), {
+  Object.keys(leagueData).map(div => [Number(div), {
     loading: false,
     loaded: false,
     error: null,
@@ -437,6 +431,10 @@ function updateDivisionBanner() {
 }
 
 function renderParticipants() {
+  if (!Object.keys(tournamentByDivision).length) {
+    document.querySelector("#allParticipants").innerHTML = '<div class="archive-empty">Los participantes de Liga T2 se publicarán cuando estén confirmados. Los equipos de T1 permanecen en Histórico.</div>';
+    return;
+  }
   const rows = [];
 
   Object.keys(divisions).forEach(d => {
@@ -529,6 +527,16 @@ function renderSyncStatus() {
 }
 
 function renderChampionship() {
+  if (!Object.keys(tournamentByDivision).length) {
+    renderDivisionTabs();
+    updateDivisionBanner();
+    const sync = ensureSyncBox();
+    sync.hidden = false;
+    sync.innerHTML = '<small class="bga-updated">Temporada 2 · pendiente de creación de los torneos de Liga</small>';
+    document.querySelector("#standingsTable tbody").innerHTML = '<tr><td colspan="10" class="archive-empty">Temporada 2 en preparación. Consulta la clasificación definitiva de T1 en Histórico.</td></tr>';
+    document.querySelector("#calendarRounds").innerHTML = '<div class="archive-empty">El calendario de la Temporada 2 todavía no está disponible.</div>';
+    return;
+  }
   renderDivisionTabs();
   renderSyncStatus();
   renderStandings();
@@ -978,6 +986,7 @@ function saveEloToSnapshot(div, payload, updatedAt) {
 }
 
 async function bootstrapSavedData() {
+  if (!Object.keys(tournamentByDivision).length) return;
   const local = readLocalSnapshot();
   if (snapshotHasUsefulData(local)) {
     hydrateSnapshot(local);
@@ -1006,6 +1015,8 @@ async function bootstrapSavedData() {
 
 function renderEloSyncStatus() {
   const box = document.querySelector("#eloSyncStatus");
+  if (!Object.keys(tournamentByDivision).length) { if (box) box.hidden = true; return; }
+  if (box) box.hidden = false;
   if (!box) return;
   const time = formatSavedTime(eloUpdatedAt);
   let note = time ? `ELO guardado · ${time}` : "sin ELO guardado";
@@ -1216,7 +1227,7 @@ function showPage(section) {
     title.textContent = "Copa";
     const season = document.createElement("span");
     season.className = "season-label";
-    season.textContent = ` - temporada ${window.CampeonesTemporadas?.currentSeason() || 1}`;
+    season.textContent = ` - temporada ${window.CampeonesCronicas.season}`;
     title.append(season);
   } else {
     updateDivisionBanner();

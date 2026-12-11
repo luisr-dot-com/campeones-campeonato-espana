@@ -1,10 +1,15 @@
 {
-  "currentSeason": 1,
+  "currentSeason": 2,
   "seasons": [
     {
       "id": 1,
-      "status": "current",
+      "status": "archived",
       "label": "Temporada 1"
+    },
+    {
+      "id": 2,
+      "status": "current",
+      "label": "Temporada 2"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "use strict";
 
   const INDEX_URL = "temporadas/index.json";
-  let catalog = {currentSeason:1, seasons:[{id:1, status:"current", label:"Temporada 1"}]};
+  let catalog = {currentSeason:2, seasons:[{id:1, status:"archived", label:"Temporada 1"},{id:2, status:"current", label:"Temporada 2"}]};
   let selected = 1;
   let historyCompetition = "league";
   let historyDivision = 1;
@@ -99,8 +99,11 @@
   }
 
   function archivedScore(game) {
-    const score = `${game.homeScore ?? "—"} <span>–</span> ${game.awayScore ?? "—"}`;
-    if (!game.chronicleId) return score;
+    const score = `${game.homeScore ?? "—"} <span>–</span> ${game.awayScore ?? "—"}${game.assignedByTime ? '<sup class="assigned-score-mark" title="Resultado asignado por vencimiento de plazo">*</sup>' : ""}`;
+    if (!game.chronicleId) {
+      if (!game.tableId) return score;
+      return `<a class="match-score-link" href="https://boardgamearena.com/table?table=${encodeURIComponent(game.tableId)}" target="_blank" rel="noopener noreferrer" title="Ver partida en BGA">${score}</a>`;
+    }
     return `<a class="match-score-link chronicle-score-link" href="#cronica-${esc(game.chronicleId)}" data-cronica="${esc(game.chronicleId)}" title="Leer crónica del partido">${score}</a>`;
   }
 
@@ -141,6 +144,7 @@
     historyCompetition = competition === "cup" ? "cup" : "league";
     const archived = [...(catalog.seasons || [])]
       .filter(season => Number(season.id) !== currentSeason() && season.status !== "current")
+      .filter(season => historyCompetition === "league")
       .sort((a,b) => Number(b.id) - Number(a.id));
     const empty = document.querySelector("#historyEmpty");
     const controls = document.querySelector("#historySeasonControls");
@@ -192,6 +196,8 @@
     }
     selected = currentSeason();
     renderSelector();
+    const bannerSeason = document.querySelector("#divisionBannerTitle .season-label");
+    if (bannerSeason && document.body.dataset.competition !== "cup") bannerSeason.textContent = ` - temporada ${currentSeason()}`;
     document.querySelector("#seasonSelect")?.addEventListener("change", event => selectSeason(event.target.value));
   }
 
