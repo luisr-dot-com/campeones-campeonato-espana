@@ -78,7 +78,9 @@
       const a=normalizeParticipant(item.a || item.home,"…");
       const b=normalizeParticipant(item.b || item.away,"…");
       const winner=item.winner === "a" ? a : item.winner === "b" ? b : null;
-      return tie(a,b,item.status || "finished",null,null,item.score || null,winner);
+      return {...tie(a,b,item.status || "finished",null,null,item.score || null,winner),
+        overtimePlayed:typeof item.overtimePlayed === "boolean" ? item.overtimePlayed : null,
+        endgameReason:item.endgameReason ?? null,assignedByTime:item.assignedByTime === true};
     })));
   }
 
@@ -103,7 +105,8 @@
   }
 
   function scoreBox(match, archived=false) {
-    const values=`<span>${match.score?.[0] ?? "—"}</span><span>${match.score?.[1] ?? "—"}</span>`;
+    const suffix=match.status === "finished" ? window.CampeonesResultados.suffix(match) : "";
+    const values=`<span>${match.score?.[0] ?? "—"}</span><span>${match.score?.[1] ?? "—"}</span>${suffix ? `<small class="result-suffix">${esc(suffix)}</small>` : ""}`;
     if (match.table && !archived) return `<a class="cup-score-stack" href="https://boardgamearena.com/table?table=${encodeURIComponent(match.table)}" target="_blank" rel="noopener" aria-label="Abrir el partido">${values}</a>`;
     return `<div class="cup-score-stack ${match.status === "bye" ? "bye" : "pending"}">${values}</div>`;
   }
@@ -222,7 +225,8 @@
       const own=match.a?.key === key ? 0 : 1,rival=own === 0 ? match.b : match.a;
       const winner=resolvedWinner(match);
       const result=match.status === "bye" ? "Pase directo" : match.status === "live" ? "En juego" : match.status !== "finished" ? "Por disputar" : !winner ? "Resultado por confirmar" : winner.key === key ? "Clasificado" : "Eliminado";
-      const score=match.score ? `${match.score[own]} – ${match.score[1-own]}` : match.status === "bye" ? "—" : "En curso";
+      const suffix=match.status === "finished" ? window.CampeonesResultados.suffix(match) : "";
+      const score=match.score ? `${match.score[own]} – ${match.score[1-own]}${suffix ? ` <small class="result-suffix">${esc(suffix)}</small>` : ""}` : match.status === "bye" ? "—" : "En curso";
       const scoreView=match.table && !archived ? `<a class="cup-history-score" href="https://boardgamearena.com/table?table=${encodeURIComponent(match.table)}" target="_blank" rel="noopener" aria-label="Abrir el partido">${score}</a>` : `<strong class="cup-history-score static">${score}</strong>`;
       return `<section class="cup-history-round"><div class="cup-history-round-head"><span>${roundNames[match.r]}</span><b>${result}</b></div><div class="cup-history-opponent">${match.status === "bye" ? "Pase directo a la ronda siguiente" : `contra <strong>${esc(rival?.team || "…")}</strong><span>${esc(rival?.name || "")}</span>`}</div><div class="cup-history-result">${scoreView}</div></section>`;
     }).join("");
@@ -332,8 +336,11 @@
   }
   function applyValidatedDetail(match, detail) {
     const score=validatedPlayerScores(match,detail);
-    if(!score) return false;
     const isOfficial=detail?.final===true && detail?.source==="tableinfos-final";
+    // Los metadatos de un final acreditado no dependen de recuperar otra vez
+    // sus goles. Nunca degradan un resultado guardado ni inventan prórroga.
+    const metadataChanged=isOfficial && (score || match.status==="finished") ? applyResultMetadata(match,detail) : false;
+    if(!score) return metadataChanged;
     // El marcador oficial de BGA por ID de jugador tiene prioridad absoluta
     // sobre cualquier 5-5 provisional que se haya almacenado anteriormente.
     if(isOfficial){
@@ -352,6 +359,28 @@
     match.score=score;
     return true;
   }
+  function applyResultMetadata(match, detail) {
+    let changed=false;
+    if(typeof match.overtimePlayed!=="boolean" && match.overtimePlayed!==null) {
+      match.overtimePlayed=null;
+      changed=true;
+    }
+    if(typeof detail?.overtimePlayed==="boolean" && match.overtimePlayed!==detail.overtimePlayed) {
+      match.overtimePlayed=detail.overtimePlayed;
+      changed=true;
+    }
+    if((typeof detail?.endgameReason==="string" || typeof detail?.endgameReason==="number") &&
+      detail.endgameReason!=="" && match.endgameReason!==detail.endgameReason) {
+      match.endgameReason=detail.endgameReason;
+      changed=true;
+    }
+    if(detail?.assignedByTime===true && match.assignedByTime!==true) {
+      match.assignedByTime=true;
+      changed=true;
+    }
+    return changed;
+  }
+  const needsResultMetadata=match => match.status==="finished" && !window.CampeonesResultados.hasResultInfo(match);
   function formatCupSavedTime(iso) {
     const d=new Date(iso);
     if(!Number.isFinite(d.getTime())) return null;
@@ -376,6 +405,8 @@
           score:hasScore(m)?m.score:null,status:m.status,progress:m.progress,
           winner:m.winner?.key || null,officialFinal:!!m.officialFinal,
           officialTournamentWinner:m.officialTournamentWinner?.key || null,
+          overtimePlayed:typeof m.overtimePlayed==="boolean" ? m.overtimePlayed : null,
+          endgameReason:m.endgameReason ?? null,assignedByTime:m.assignedByTime===true,
           sportsState:m.sportsState || null,sportsSavedAt:m.sportsSavedAt || null}));
       localStorage.setItem(CUP_STORAGE,JSON.stringify({version:4,time:updatedAt,matches}));
       setCupSavedStatus(updatedAt);
@@ -398,6 +429,7 @@
         if(Number.isFinite(item.progress) && m.status!=="finished") m.progress=item.progress;
         // Los registros antiguos sin certificación no se elevan a finales oficiales.
         m.officialFinal=raw.version>=3 && item.officialFinal===true;
+        applyResultMetadata(m,item);
         if(m.status==="finished" && hasScore(m)) {
           m.winner=m.score[0]!==m.score[1] ? (m.score[0]>m.score[1]?m.a:m.b) : null;
           const qualified=[m.a,m.b].find(person=>person?.key===item.officialTournamentWinner);
@@ -613,20 +645,33 @@
     const timer=setTimeout(()=>controller.abort(),20000);
     try{
       const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
-      if(!response.ok){
-        const error=new Error(`HTTP ${response.status}`);
+      const text=await response.text();
+      let json;
+      try{json=JSON.parse(text);}catch{
+        const error=new Error(response.ok ? `Respuesta no JSON (${response.status})` : `HTTP ${response.status}`);
+        error.httpStatus=response.status;
         error.retryable=response.status===429 || response.status>=500;
         throw error;
       }
-      const json=await response.json();
-      if(String(json?.status)==="0"){
-        const error=new Error(json?.error || "El Worker no ha podido recuperar datos");
-        // BGA puede responder HTTP 200 con status:0 ante errores de servicio.
-        const code=String(json?.code ?? "");
-        error.retryable=code!=="806";
+      if(!response.ok || String(json?.status)==="0"){
+        const error=new Error(json?.error || `HTTP ${response.status}`);
+        // Conservamos el motivo BGA incluso si el Worker lo devuelve con HTTP 500.
+        error.status=response.status;
+        error.httpStatus=response.status;
+        error.code=String(json?.code ?? "");
+        error.retryable=error.code!=="806" && !/BGA_CSRF|BGA_LOGIN_NO_CONFIRMADO/.test(error.message);
         throw error;
       }
       return json;
+    }catch(error){
+      if(controller.signal.aborted){
+        const timeout=new Error("Tiempo de espera agotado");
+        timeout.name="TimeoutError";
+        timeout.code="TIMEOUT";
+        timeout.retryable=true;
+        throw timeout;
+      }
+      throw error;
     }finally{clearTimeout(timer);}
   }
   async function cupFetchWithRetry(url){
@@ -659,6 +704,7 @@
     let tournamentRows=[];
     let overviewFailed=false;
     const failedTables=[];
+    const failureReasons=new Set();
     if(!onlyUnverifiedFinals) showCupRefreshFeedback("Consultando todas las rondas…");
     const attempted=new Set(); // Cada mesa se consulta como maximo una vez por pulsacion.
     try {
@@ -669,7 +715,7 @@
         try{
           const overview=await cupFetchWithRetry(`${CUP_WORKER}/?id=${encodeURIComponent(tournamentId)}&includeElo=0&refresh=1`);
           tournamentRows=overviewRows(overview);
-        }catch(error){overviewFailed=true;console.warn("Copa: fallo al obtener el cuadro del torneo",error);}
+        }catch(error){overviewFailed=true;failureReasons.add(window.CampeonesResultados.friendlyError(error));console.warn("Copa: fallo al obtener el cuadro del torneo",error);}
       }
       // Una ronda puede desbloquear las mesas de todas las siguientes. Por eso
       // nunca se calcula una lista unica de partidas antes de propagar ganadores.
@@ -684,7 +730,7 @@
           synchronizeOverview(tournamentRows);
         }
         const matches=currentRounds[round].filter(m=>m.table && m.status!=="bye" &&
-          (onlyUnverifiedFinals ? m.status==="finished" && !m.officialFinal : !m.officialFinal) &&
+          (!onlyUnverifiedFinals || m.status==="finished") && (!m.officialFinal || needsResultMetadata(m)) &&
           !attempted.has(String(m.table)));
         for(let i=0;i<matches.length;i+=2){
           await Promise.all(matches.slice(i,i+2).map(async match=>{
@@ -692,11 +738,11 @@
             try{
               // No usar nunca el estado directo para alterar el marcador.
               // Solo tableinfos-final puede certificar una partida terminada.
-              const detail=await cupFetchWithRetry(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1`);
+              const detail=await cupFetchWithRetry(`${CUP_WORKER}/?match=${encodeURIComponent(match.table)}&retry=1&includeOvertime=1`);
               updated++;
               if(applySportsPhase(match,detail)) changed++;
               if(applyValidatedDetail(match,detail)) changed++;
-            }catch(error){failedTables.push(String(match.table));console.warn("Copa: error al consultar mesa",match.table,error);}
+            }catch(error){failedTables.push(String(match.table));failureReasons.add(window.CampeonesResultados.friendlyError(error));console.warn("Copa: error al consultar mesa",match.table,error);}
           }));
         }
         // Resolver ahora esta ronda antes de empezar la siguiente.
@@ -710,29 +756,28 @@
       if(!onlyUnverifiedFinals){
         const failures=failedTables.length+(overviewFailed?1:0);
         const summary=`${updated} partido(s) consultados`;
+        const failedScope=[failedTables.length ? `${failedTables.length} mesa(s) sin actualizar` : "",overviewFailed ? "torneo sin actualizar" : ""].filter(Boolean).join(" · ");
         showCupRefreshFeedback(failures
-          ? `${summary} · ${failedTables.length} mesa(s) con error${overviewFailed ? " · sin datos nuevos del torneo" : ""}. Se conservan los resultados guardados.`
+          ? `${summary} · ${failedScope}. ${[...failureReasons].join(" ")} Se conservan los resultados guardados.`
           : `${summary} · actualización completada`,failures>0);
       }
     }catch(error){
-      if(!onlyUnverifiedFinals) showCupRefreshFeedback("No se pudo completar la actualización. Se conservan los datos guardados.",true);
+      if(!onlyUnverifiedFinals) showCupRefreshFeedback(`${window.CampeonesResultados.friendlyError(error)} Se conservan los datos guardados.`,true);
       throw error;
     }finally{
       if(!onlyUnverifiedFinals && button){button.disabled=false;button.textContent="Actualizar datos";}
     }
   }
-  // Solo se revisan automáticamente los finales no acreditados en caché.
+  // La revisión de finales y sus metadatos se ejecuta solo por petición explícita.
   // Los estados deportivos válidos se recuperan de inmediato de localStorage.
   async function refreshUnverifiedFinals(){
     if(typeof fetch!=="function") return;
     if(currentRounds.flat().some(m=>m.table && m.status==="finished" &&
-      (!m.officialFinal || (hasScore(m) && m.score[0]===m.score[1] && !m.officialTournamentWinner))))
+      (!m.officialFinal || needsResultMetadata(m) || (hasScore(m) && m.score[0]===m.score[1] && !m.officialTournamentWinner))))
       await refreshCup({onlyUnverifiedFinals:true});
   }
   restoreCupResults();
   propagateKnownWinners();
-  // No bloquear la primera pintura: validar finales antiguos en segundo plano.
-  setTimeout(()=>{refreshUnverifiedFinals().catch(error=>console.warn("Copa: revisión de finales",error));},0);
   $("#refreshCupButton")?.addEventListener("click",refreshCup);
   window.CampeonesCopaDebug={overviewRows,validatedPlayerScores,synchronizeOverview,applyTournamentWinners,
     applyValidatedDetail,propagateKnownWinners,resolvedWinner,refreshCup,refreshUnverifiedFinals,currentRounds};

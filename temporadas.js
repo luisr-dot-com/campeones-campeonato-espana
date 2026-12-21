@@ -99,7 +99,8 @@
   }
 
   function archivedScore(game) {
-    const score = `${game.homeScore ?? "—"} <span>–</span> ${game.awayScore ?? "—"}${game.assignedByTime ? '<sup class="assigned-score-mark" title="Resultado asignado por vencimiento de plazo">*</sup>' : ""}`;
+    const suffix = window.CampeonesResultados.suffix(game);
+    const score = `${game.homeScore ?? "—"} <span>–</span> ${game.awayScore ?? "—"}${suffix ? ` <small class="result-suffix">${esc(suffix)}</small>` : ""}`;
     if (!game.chronicleId) {
       if (!game.tableId) return score;
       return `<a class="match-score-link" href="https://boardgamearena.com/table?table=${encodeURIComponent(game.tableId)}" target="_blank" rel="noopener noreferrer" title="Ver partida en BGA">${score}</a>`;

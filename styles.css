@@ -1899,3 +1899,10 @@ body[data-competition="cup"] #cupRefreshFeedback.has-errors{color:#9a4b20;font-w
 #historyPage .calendar-section{padding-top:12px!important;}
 #historyPage :is(#historyCalendarRounds) .calendar-round h3{margin-bottom:8px;}
 #historyPage .section-note{font-size:12px;color:#577188;padding:0 6px;}
+
+/* 2.1.2: anotaciones informativas del resultado. */
+.result-suffix{display:inline-block;font-size:.57em;font-weight:700;line-height:1;white-space:nowrap;vertical-align:baseline;margin-left:.2em;color:inherit;opacity:1}
+body[data-competition="cup"] .cup-score-stack:has(.result-suffix){min-width:76px;font-size:18px;gap:3px;overflow:visible}
+body[data-competition="cup"] .cup-score-stack .result-suffix{font-size:11px;margin-left:1px;flex-shrink:0}
+body[data-competition="cup"] .cup-tie-body:has(.cup-score-stack .result-suffix){grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr)}
+.cup-history-score .result-suffix{font-size:.7em}

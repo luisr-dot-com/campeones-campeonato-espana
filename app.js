@@ -19,6 +19,7 @@ const teamNamesRaw = {
   "TonioBanana":"Banana FC",
   "DaniMassaro":"Derry FC",
   "Galadan_":"Deportivo Valdevacas",
+  "Luis RP":"Deportivo Valdevacas",
   "Jaime_2386":"La Raya Vallecana",
   "Sempresereno":"Katanazo FC",
   "Serranito_Deluxe":"SERRANITAZO TEAM",
@@ -86,7 +87,7 @@ const tournamentByDivision = {
   2: "636014",
   3: "636019",
   4: "636020",
-  5: "636021",
+  5: "638248",
   6: "636158",
 };
 
@@ -302,7 +303,9 @@ function matchPresentation(div, a, b, match = dynamicMatch(div, a, b)) {
   const left = aIsStoredA ? match.aScore : match.bScore;
   const right = aIsStoredA ? match.bScore : match.aScore;
   const hasScore = Number.isFinite(left) && Number.isFinite(right);
-  const score = hasScore ? `${left} <span>–</span> ${right}${match.assignedByTime ? '<sup class="assigned-score-mark">*</sup>' : ""}` : `— <span>–</span> —`;
+  const suffix = window.CampeonesResultados.suffix(match);
+  const marker = suffix ? ` <small class="result-suffix">${suffix}</small>` : "";
+  const score = hasScore ? `${left} <span>–</span> ${right}${marker}` : `— <span>–</span> —`;
 
   if (match.status === "finished") {
     return {score, status: hasScore ? "Finalizado" : "Finalizado · marcador pendiente", cls:"status-finished"};
@@ -476,11 +479,8 @@ function ensureSyncBox() {
   return box;
 }
 
-function friendlySyncError(errorText) {
-  const text = String(errorText || "");
-  if (/sesion|sesi[oó]n|session|cookie|token|login|autent|identif/i.test(text)) return "sesión BGA caducada";
-  if (/tiempo de espera|timeout/i.test(text)) return "BGA no respondió a tiempo";
-  return "no se pudo actualizar";
+function friendlySyncError(error) {
+  return window.CampeonesResultados.friendlyError(error);
 }
 
 function formatSavedTime(value) {
@@ -747,10 +747,15 @@ async function fetchJson(url, timeoutMs=20000) {
     const text = await response.text();
     let json;
     try { json = JSON.parse(text); }
-    catch { throw new Error(`Respuesta no JSON (${response.status})`); }
+    catch {
+      const error = new Error(`Respuesta no JSON (${response.status})`);
+      error.httpStatus = response.status;
+      throw error;
+    }
     if (!response.ok || String(json?.status) === "0") {
       const error = new Error(json?.error || `HTTP ${response.status}`);
       error.code = json?.code || (response.status === 401 || response.status === 403 ? "BGA_SESSION" : "HTTP_ERROR");
+      error.httpStatus = response.status;
       throw error;
     }
     return json;
@@ -788,6 +793,7 @@ const LOCAL_SNAPSHOT_KEY = "campeones-league-t2-state-v1";
 let clientSnapshot = {
   schemaVersion: 1,
   season: 2,
+  tournamentByDivision: {...tournamentByDivision},
   savedAt: null,
   divisions: {},
   elo: {}
@@ -801,6 +807,7 @@ function snapshotDivision(div) {
   if (!clientSnapshot.divisions[key]) {
     clientSnapshot.divisions[key] = {overview:null, updatedAt:null, matches:{}};
   }
+  clientSnapshot.divisions[key].tournamentId = tournamentByDivision[div];
   if (!clientSnapshot.divisions[key].matches) clientSnapshot.divisions[key].matches = {};
   return clientSnapshot.divisions[key];
 }
@@ -808,6 +815,7 @@ function snapshotDivision(div) {
 function snapshotEloDivision(div) {
   const key = String(div);
   if (!clientSnapshot.elo[key]) clientSnapshot.elo[key] = {data:null, updatedAt:null};
+  clientSnapshot.elo[key].tournamentId = tournamentByDivision[div];
   return clientSnapshot.elo[key];
 }
 
@@ -820,6 +828,7 @@ function persistLocalSnapshot() {
   try {
     clientSnapshot.savedAt = new Date().toISOString();
     clientSnapshot.season = 2;
+    clientSnapshot.tournamentByDivision = {...tournamentByDivision};
     localStorage.setItem(LOCAL_SNAPSHOT_KEY, JSON.stringify(clientSnapshot));
   } catch (error) {
     console.warn("No se pudo guardar el estado local", error);
@@ -838,10 +847,22 @@ function readLocalSnapshot() {
   }
 }
 
+function snapshotTournamentMatches(snapshot, div, entry) {
+  const expected = String(tournamentByDivision[div] || "");
+  const actual = entry?.tournamentId ?? snapshot?.tournamentByDivision?.[String(div)];
+  if (actual !== undefined && actual !== null) return String(actual) === expected;
+  // La caché anterior no guardaba el torneo. Solo la división 5 ha cambiado.
+  return Number(div) !== 5;
+}
+
 function snapshotHasUsefulData(snapshot) {
   if (!snapshot) return false;
-  return Object.values(snapshot.divisions || {}).some(d => d?.overview) ||
-    Object.values(snapshot.elo || {}).some(d => d?.data);
+  return Object.keys(tournamentByDivision).some(div => {
+    const league = snapshot.divisions?.[div];
+    const elo = snapshot.elo?.[div];
+    return Boolean((league?.overview && snapshotTournamentMatches(snapshot, div, league)) ||
+      (elo?.data && snapshotTournamentMatches(snapshot, div, elo)));
+  });
 }
 
 function buildMatchCollections(matches) {
@@ -900,7 +921,10 @@ function applyDetailToMatch(div, match, detail) {
 
   return {
     ...match,
-    assignedByTime: Boolean(detail?.assignedByTime),
+    assignedByTime: typeof detail.assignedByTime === "boolean" ? detail.assignedByTime : match.assignedByTime === true,
+    endgameReason: detail.endgameReason ?? match.endgameReason ?? null,
+    overtimePlayed: typeof detail.overtimePlayed === "boolean" ? detail.overtimePlayed :
+      (typeof match.overtimePlayed === "boolean" ? match.overtimePlayed : null),
     phase: detail?.phase || match.phase || null,
     aScore: aScore ?? match.aScore ?? null,
     bScore: bScore ?? match.bScore ?? null
@@ -949,8 +973,11 @@ function hydrateSnapshot(snapshot) {
     schemaVersion: 1,
     season: 2,
     savedAt: snapshot.savedAt || snapshot.generatedAt || null,
-    divisions: snapshot.divisions || {},
-    elo: snapshot.elo || {}
+    tournamentByDivision: {...tournamentByDivision},
+    divisions: Object.fromEntries(Object.entries(snapshot.divisions || {})
+      .filter(([div, entry]) => snapshotTournamentMatches(snapshot, div, entry))),
+    elo: Object.fromEntries(Object.entries(snapshot.elo || {})
+      .filter(([div, entry]) => snapshotTournamentMatches(snapshot, div, entry)))
   };
 
   for (const div of Object.keys(tournamentByDivision).map(Number)) {
@@ -972,12 +999,23 @@ function saveMatchDetailToSnapshot(div, match, detail, finalFlag) {
   const key = String(match.tableId);
   const existing = entry.matches[key];
   // Un resultado definitivo validado no se degrada después a un estado vivo.
-  if (existing?.final && !finalFlag) return;
+  if (existing?.final && !finalFlag) return normalizeSnapshotMatchEntry(existing);
+  const previous = normalizeSnapshotMatchEntry(existing);
+  // Completar las etiquetas no puede sustituir un resultado oficial por uno parcial.
+  if (existing?.final && previous?.source === "tableinfos-final" && detail.final !== true) return previous;
+  const saved = {
+    ...detail,
+    assignedByTime: typeof detail.assignedByTime === "boolean" ? detail.assignedByTime : previous?.assignedByTime === true,
+    endgameReason: detail.endgameReason ?? previous?.endgameReason ?? null,
+    overtimePlayed: typeof detail.overtimePlayed === "boolean" ? detail.overtimePlayed :
+      (typeof previous?.overtimePlayed === "boolean" ? previous.overtimePlayed : null)
+  };
   entry.matches[key] = {
     savedAt: new Date().toISOString(),
     final: Boolean(finalFlag),
-    data: detail
+    data: saved
   };
+  return saved;
 }
 
 function saveEloToSnapshot(div, payload, updatedAt) {
@@ -1032,7 +1070,7 @@ function renderEloSyncStatus() {
 }
 
 async function fetchMatchDetail(div, match) {
-  const archived = match.status === "finished" ? "&archived=1" : "";
+  const archived = match.status === "finished" ? "&archived=1&includeOvertime=1" : "";
   const primaryUrl = `${WORKER_URL}/?match=${encodeURIComponent(match.tableId)}${archived}&refresh=1`;
   let detail;
   try {
@@ -1042,9 +1080,9 @@ async function fetchMatchDetail(div, match) {
     await wait(400);
     detail = await fetchJson(`${primaryUrl}&retry=1`, 20000);
   }
-  saveMatchDetailToSnapshot(div, match, detail, match.status === "finished");
+  const saved = saveMatchDetailToSnapshot(div, match, detail, match.status === "finished");
   persistLocalSnapshot();
-  return detail;
+  return saved || detail;
 }
 
 function wait(ms) {
@@ -1125,8 +1163,10 @@ async function loadDivisionLiveData(div, force=false) {
     const toEnrich = baseMatches.filter(match => {
       if (!match.tableId || match.status === "pending") return false;
       const entry = stored.matches?.[String(match.tableId)];
-      // Partido finalizado + resultado validado: queda fijo para siempre.
-      if (match.status === "finished" && entry?.final && normalizeSnapshotMatchEntry(entry)?.resultRulesVersion === "1.52" && matchHasCompleteScore(match)) return false;
+      // El marcador final se conserva; solo falta consultar si sus etiquetas aún son desconocidas.
+      const saved = normalizeSnapshotMatchEntry(entry);
+      if (match.status === "finished" && entry?.final && saved?.resultRulesVersion === "1.52" &&
+          matchHasCompleteScore(match) && window.CampeonesResultados.hasResultInfo(saved)) return false;
       return true;
     });
 
@@ -1152,7 +1192,7 @@ async function loadDivisionLiveData(div, force=false) {
     persistLocalSnapshot();
   } catch (error) {
     console.error("BGA sync error", error);
-    state.error = error?.message || String(error);
+    state.error = friendlySyncError(error);
     // No borramos nada: la última información válida permanece visible.
   } finally {
     state.loading = false;
