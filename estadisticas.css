@@ -1,0 +1,59 @@
+/* V2.1.2 · extensión aislada: navegación y estadísticas. No modifica tipografía global. */
+.competition-navigation .section-navigation{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px;min-width:0;align-items:stretch}
+.competition-navigation .section-navigation .nav-links{min-width:0;width:100%;height:100%;gap:2px!important}
+.competition-navigation .section-navigation .nav-links a{font-size:clamp(10px,1vw,11px)!important;padding:4px 3px!important}
+.competition-navigation .history-nav-link{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:5px 10px;border:1px solid rgba(255,255,255,.55);border-radius:8px;color:#f5faff;font-size:11px;font-weight:800;background:rgba(2,25,55,.68);text-decoration:none}
+.competition-navigation .history-nav-link:hover,.competition-navigation .history-nav-link.active{background:#fff;color:#17344f}
+@media(min-width:1001px){.header-layout{grid-template-columns:minmax(0,1fr) minmax(478px,560px) 104px;gap:16px}}
+@media(max-width:560px){
+  .competition-navigation{grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:35px 35px;column-gap:7px!important}
+  .competition-navigation .section-navigation{display:contents}
+  .competition-navigation .competition-tabs{grid-row:1;grid-column:1}
+  .competition-navigation .history-nav-link{grid-row:1;grid-column:2;padding:4px 10px;font-size:11px}
+  .competition-navigation .section-navigation .nav-links{grid-row:2;grid-column:1/-1}
+  .competition-navigation .section-navigation .nav-links a{font-size:10px!important;padding:4px 2px!important}
+}
+#historyPage #historySeasonControls{align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.history-view-tabs{display:flex;gap:4px;padding:4px;border:1px solid #c8d8e4;background:#e6eff6;border-radius:8px}
+.history-view-tabs button{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:5px;background:transparent;color:#36566e;cursor:pointer;padding:8px 14px}
+.history-view-tabs button.active{background:#0b4e8d;color:#fff}
+#historyStatisticsContent[hidden]{display:none!important}
+.statistics-page{background:#eef5fb;min-height:70vh}
+.statistics-shell{padding-top:22px;padding-bottom:38px}
+.statistics-shell .content-title{margin:0 0 16px}
+.statistics-content{min-width:0}
+.statistics-filter{display:flex;justify-content:flex-end;margin-bottom:8px}
+.statistics-filter:empty{display:none}
+.statistics-filter label{display:flex;align-items:center;gap:8px;color:#385a74;font-size:12px;font-weight:800}
+.statistics-select{font:inherit;border:1px solid #bfd0dc;border-radius:7px;padding:8px 12px;color:#17344f;background:white}
+.statistics-summary{margin:8px 0;color:#17344f;font-size:14px;font-weight:800}
+.statistics-method{margin:0 0 16px;font-size:12px;color:#526b80;line-height:1.55}
+.statistics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.statistics-card{min-width:0;background:#fff;border:1px solid #cfdeea;border-radius:9px;overflow:hidden;box-shadow:0 6px 18px rgba(13,52,84,.08)}
+.statistics-card-header{padding:15px 16px 12px;border-bottom:1px solid #e0e9f1;background:#fff}
+.statistics-card .statistics-metric-title{font:inherit;font-size:19px;font-weight:900;line-height:1.2;margin:0;color:#103f70}
+.statistics-trophy{font-size:13px;font-weight:750;color:#405c73;margin:5px 0 2px}
+.statistics-order{font-size:11px;color:#62788a;margin:0}
+.statistics-table-wrap{overflow-x:auto;max-width:100%}
+.statistics-table-wrap:focus-visible{outline:2px solid #0b5b9e;outline-offset:-2px}
+.statistics-table{min-width:0!important;width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+.statistics-table th,.statistics-table td{padding:9px 8px!important;font-size:12px;line-height:1.3}
+.statistics-table thead th{font-size:11px;white-space:nowrap;letter-spacing:0;background:#0b4e8d!important;border-color:#f0c24b!important}
+.statistics-table td:not(:nth-child(2)){white-space:nowrap}
+.statistics-table td.statistics-team{text-align:left;font-weight:750;overflow-wrap:anywhere;min-width:86px}
+.statistics-rank{color:#405c73;font-weight:800}
+.statistics-value{font-weight:900;color:#0b4e8d}
+.statistics-table .statistics-leader td{background:#fff5d5}
+.statistics-no-ranking{font-size:13px;padding:10px 16px;color:#64788b}
+.statistics-empty{margin:10px 0 24px}
+@media(max-width:1000px){.statistics-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .statistics-shell{padding-top:14px;padding-bottom:28px}
+  .statistics-grid{gap:14px}
+  .statistics-card-header{padding:13px 12px}
+  .statistics-card .statistics-metric-title{font-size:18px}
+  .statistics-table th,.statistics-table td{padding:8px 5px!important;font-size:11px}
+  .statistics-table.discipline-table{min-width:395px!important}
+  #historyPage #historySeasonControls{gap:8px}
+  .history-view-tabs button{padding:7px 10px;font-size:12px}
+}

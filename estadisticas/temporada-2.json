@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "temporada": 2,
+  "goles": "oficiales",
+  "competiciones": {
+    "league": null,
+    "cup": null
+  }
+}

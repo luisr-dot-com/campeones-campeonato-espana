@@ -1262,7 +1262,7 @@ function renderCompetitionRules() {
 }
 
 function showPage(section) {
-  activeSection = ["championship", "participants", "rules", "history"].includes(section) ? section : "championship";
+  activeSection = ["championship", "statistics", "participants", "rules", "history"].includes(section) ? section : "championship";
   const page = activeSection === "championship" && activeCompetition === "cup" ? "cup" : activeSection;
   if (activeCompetition === "cup") {
     const banner = document.querySelector("#divisionBanner");
@@ -1279,17 +1279,24 @@ function showPage(section) {
   document.querySelectorAll(".app-page").forEach(p => p.hidden = true);
   document.querySelector(`#${page}Page`).hidden = false;
 
-  document.querySelectorAll(".nav-links a").forEach(link => link.classList.remove("active"));
+  document.querySelectorAll(".nav-links a, #historyLink").forEach(link => { link.classList.remove("active"); link.removeAttribute("aria-current"); });
   const activeLink = {
-    championship:"#championshipLink", participants:"#participantsLink",
+    championship:"#championshipLink", statistics:"#statisticsLink", participants:"#participantsLink",
     rules:"#rulesLink", history:"#historyLink"
   }[activeSection];
   document.querySelector(activeLink)?.classList.add("active");
+  document.querySelector(activeLink)?.setAttribute("aria-current","page");
 
   if (activeSection === "championship") {
     if (activeCompetition === "cup") {
       window.CampeonesCopa?.render();
     } else renderChampionship();
+  }
+  if (activeSection === "statistics") {
+    const season = window.CampeonesTemporadas?.currentSeason() || window.CampeonesCronicas.season;
+    const label = activeCompetition === "cup" ? "Copa" : "Liga";
+    document.querySelector("#statisticsPageTitle").textContent = `Estadísticas de ${label} · Temporada ${season}`;
+    window.CampeonesEstadisticas?.render(document.querySelector("#currentStatistics"), season, activeCompetition);
   }
   if (activeSection === "participants") renderCompetitionParticipants();
   if (activeSection === "rules") renderCompetitionRules();
@@ -1317,6 +1324,7 @@ function setCompetition(mode) {
 }
 
 document.querySelector("#championshipLink").onclick = e => { e.preventDefault(); showPage("championship"); };
+document.querySelector("#statisticsLink").onclick = e => { e.preventDefault(); showPage("statistics"); };
 document.querySelector("#participantsLink").onclick = e => {
   e.preventDefault();
   showPage("participants");

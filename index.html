@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=2.1.2-fix-20261221" />
+  <link rel="stylesheet" href="estadisticas.css?v=2.1.2-stats-20261230" />
 </head>
 <body>
   <header class="hero anime-hero league-hero">
@@ -23,11 +24,14 @@
           <button id="leagueCompetitionTab" type="button" class="active" aria-pressed="true">Liga</button>
           <button id="cupCompetitionTab" type="button" aria-pressed="false">Copa</button>
         </div>
-        <div class="nav-links" aria-label="Secciones de la competición">
-          <a href="#campeonato" id="championshipLink">Campeonato</a>
-          <a href="#participantes" id="participantsLink">Participantes</a>
-          <a href="#reglamento" id="rulesLink">Reglamento</a>
-          <a href="#historico" id="historyLink">Histórico</a>
+        <div class="section-navigation">
+          <nav class="nav-links" aria-label="Secciones de la temporada en curso">
+            <a href="#campeonato" id="championshipLink">Campeonato</a>
+            <a href="#estadisticas" id="statisticsLink">Estadísticas</a>
+            <a href="#participantes" id="participantsLink">Participantes</a>
+            <a href="#reglamento" id="rulesLink">Reglamento</a>
+          </nav>
+          <a href="#historico" class="history-nav-link" id="historyLink">Histórico</a>
         </div>
       </div>
       <div class="trophy-frame">
@@ -81,6 +85,13 @@
           <div class="cup-bracket cup-bracket-compact" id="cupBracket"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="statisticsPage" class="app-page statistics-page" hidden>
+    <div class="container statistics-shell">
+      <h2 class="content-title" id="statisticsPageTitle">Estadísticas de Liga</h2>
+      <div id="currentStatistics" class="statistics-content"></div>
     </div>
   </section>
 
@@ -202,9 +213,16 @@
     </div>
     <div class="container history-page-content championship-shell">
       <div id="historySeasonControls" class="history-season-controls" hidden>
+        <div class="history-view-tabs" role="group" aria-label="Sección histórica">
+          <button type="button" class="active" id="historyChampionshipTab" aria-pressed="true" data-history-view="championship">Campeonato</button>
+          <button type="button" id="historyStatisticsTab" aria-pressed="false" data-history-view="statistics">Estadísticas</button>
+        </div>
         <label for="seasonSelect"><span>Temporada</span><select id="seasonSelect" aria-label="Seleccionar temporada archivada"></select></label>
       </div>
       <div id="historyEmpty" class="history-empty">Todavía no hay temporadas archivadas.</div>
+      <section id="historyStatisticsContent" hidden>
+        <div id="archivedStatistics" class="statistics-content"></div>
+      </section>
       <section id="historyLeagueContent" hidden>
         <div id="historyDivisionTabs" class="division-tabs history-division-tabs"></div>
         <section class="section compact-section">
@@ -250,8 +268,9 @@
   <dialog id="cupTeamDialog" class="cup-team-dialog" aria-labelledby="cupTeamDialogTitle"><div id="cupTeamDialogContent"></div></dialog>
   <script src="cronicas.js?v=2.3"></script>
   <script src="resultados.js?v=2.1.2-fix-20261221"></script>
-  <script src="temporadas.js?v=2.1.2-fix-20261221"></script>
-  <script src="app.js?v=2.1.2-fix-20261221"></script>
+  <script src="estadisticas.js?v=2.1.2-stats-20261230"></script>
+  <script src="temporadas.js?v=2.1.2-stats-20261230"></script>
+  <script src="app.js?v=2.1.2-stats-20261230"></script>
   <script src="copa.js?v=2.1.2-fix-20261221"></script>
 </body>
 </html>

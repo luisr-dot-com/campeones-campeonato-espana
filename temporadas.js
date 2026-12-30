@@ -6,6 +6,8 @@
   let selected = 1;
   let historyCompetition = "league";
   let historyDivision = 1;
+  let historyView = "championship";
+  let historyRenderId = 0;
   const archives = new Map();
 
   const esc = value => String(value ?? "")
@@ -57,7 +59,7 @@
     const select = document.querySelector("#seasonSelect");
     if (select) select.disabled = true;
     try {
-      if (requested !== currentSeason()) await loadArchive(requested);
+      if (requested !== currentSeason() && historyView !== "statistics") await loadArchive(requested);
       selected = requested;
       renderSelector();
       document.dispatchEvent(new CustomEvent("campeones:seasonchange", {detail:{season:selected, archived:isArchiveSelected()}}));
@@ -150,48 +152,62 @@
   }
 
   async function renderHistory(competition="league") {
+    const renderId = ++historyRenderId;
     historyCompetition = competition === "cup" ? "cup" : "league";
     const archived = [...(catalog.seasons || [])]
       .filter(season => Number(season.id) !== currentSeason() && season.status !== "current")
-      .filter(season => historyCompetition === "league")
       .sort((a,b) => Number(b.id) - Number(a.id));
     const empty = document.querySelector("#historyEmpty");
     const controls = document.querySelector("#historySeasonControls");
     const league = document.querySelector("#historyLeagueContent");
     const cup = document.querySelector("#historyCupContent");
+    const stats = document.querySelector("#historyStatisticsContent");
     const title = document.querySelector("#historyPageTitle");
-    if (title) title.textContent = historyCompetition === "cup" ? "Histórico de Copa" : "Histórico de Liga";
-
+    const label = historyCompetition === "cup" ? "Copa" : "Liga";
+    if (title) title.textContent = `Histórico de ${label}`;
+    for (const section of [empty,league,cup,stats]) if(section) section.hidden = true;
+    document.querySelectorAll("[data-history-view]").forEach(button => {
+      const active=button.dataset.historyView===historyView;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
     if (!archived.length) {
-      if (empty) {empty.hidden = false; empty.textContent = `Todavía no hay temporadas archivadas de ${historyCompetition === "cup" ? "Copa" : "Liga"}.`;}
+      if (empty) { empty.hidden = false; empty.textContent = "Todavía no hay temporadas archivadas."; }
       if (controls) controls.hidden = true;
-      if (league) league.hidden = true;
-      if (cup) cup.hidden = true;
       return;
     }
-
     if (!archived.some(season => Number(season.id) === selected)) selected = Number(archived[0].id);
-    try { await loadArchive(selected); }
+    const season = selected;
+    renderSelector();
+    if (controls) controls.hidden = false;
+    if (title) title.textContent = `Histórico de ${label} · Temporada ${season}`;
+
+    if (historyView === "statistics") {
+      if (stats) stats.hidden = false;
+      window.CampeonesEstadisticas?.render(document.querySelector("#archivedStatistics"), season, historyCompetition);
+      return;
+    }
+    try { await loadArchive(season); }
     catch (error) {
+      if(renderId!==historyRenderId) return;
       if (empty) {empty.hidden = false; empty.textContent = "No se pudo cargar esta temporada archivada.";}
       return;
     }
-    renderSelector();
-    if (empty) empty.hidden = true;
-    if (controls) controls.hidden = false;
-    if (league) league.hidden = historyCompetition !== "league";
-    if (cup) cup.hidden = historyCompetition !== "cup";
-
-    if (historyCompetition === "league") {
+    if(renderId!==historyRenderId) return;
+    if (historyCompetition === "league" && Object.keys(selectedArchive()?.league?.divisions || {}).length) {
+      if (league) league.hidden = false;
       const keys = Object.keys(selectedArchive()?.league?.divisions || {}).map(Number).sort((a,b) => a-b);
       if (!keys.includes(historyDivision)) historyDivision = keys[0] || 1;
-      if (title) title.textContent = `Histórico de Liga · Temporada ${selected}`;
       setHistoryTheme();
       renderHistoryDivisionTabs();
       renderLeagueStandings(historyDivision);
       renderLeagueCalendar(historyDivision);
-    } else {
+    } else if (historyCompetition === "cup" && Array.isArray(selectedArchive()?.cup?.rounds) && selectedArchive().cup.rounds.length) {
+      if(cup) cup.hidden=false;
       window.CampeonesCopa?.renderArchive(document.querySelector("#historyCupBracket"));
+    } else if(empty) {
+      empty.hidden=false;
+      empty.textContent=`No hay campeonato de ${label} archivado para la temporada ${season}.`;
     }
   }
 
@@ -210,6 +226,12 @@
     const bannerSeason = document.querySelector("#divisionBannerTitle .season-label");
     if (bannerSeason && document.body.dataset.competition !== "cup") bannerSeason.textContent = ` - temporada ${currentSeason()}`;
     document.querySelector("#seasonSelect")?.addEventListener("change", event => selectSeason(event.target.value));
+    document.querySelectorAll("[data-history-view]").forEach(button => button.addEventListener("click", () => {
+      historyView=button.dataset.historyView === "statistics" ? "statistics" : "championship";
+      renderHistory(historyCompetition);
+    }));
+    if(window.CampeonesApp?.activeSection()==="history") renderHistory(window.CampeonesApp.activeCompetition());
+    if(window.CampeonesApp?.activeSection()==="statistics") window.CampeonesApp.showPage("statistics");
   }
 
   window.CampeonesTemporadas = {
