@@ -33,7 +33,6 @@
 .statistics-card-header{padding:15px 16px 12px;border-bottom:1px solid #e0e9f1;background:#fff}
 .statistics-card .statistics-metric-title{font:inherit;font-size:19px;font-weight:900;line-height:1.2;margin:0;color:#103f70}
 .statistics-trophy{font-size:13px;font-weight:750;color:#405c73;margin:5px 0 2px}
-.statistics-order{font-size:11px;color:#62788a;margin:0}
 .statistics-table-wrap{overflow-x:auto;max-width:100%}
 .statistics-table-wrap:focus-visible{outline:2px solid #0b5b9e;outline-offset:-2px}
 .statistics-table{min-width:0!important;width:100%;table-layout:auto;font-variant-numeric:tabular-nums}

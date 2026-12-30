@@ -1,14 +1,14 @@
 (() => {
   "use strict";
   const metrics = [
-    ["goles_marcados", "Óliver Atom", "Goles marcados", "Goles", false, false],
-    ["goles_recibidos", "Benji Price", "Menos goles recibidos", "Goles", false, true],
-    ["pases", "Tom Baker", "Pases completados", "Pases", false, false],
-    ["goles_especiales", "Mark Lenders", "Goles de tiro especial", "Goles", false, false],
-    ["especiales_detenidos", "Ed Warner", "Tiros especiales detenidos", "Paradas", false, false],
-    ["robos", "Bruce Harper", "Robos de posesión", "Robos", false, false],
-    ["menos_tarjetas", "Julian Ross", "Menos puntos de tarjetas", "Puntos", true, true],
-    ["mas_tarjetas", "Ralph Peterson", "Más puntos de tarjetas", "Puntos", true, false],
+    ["goles_marcados", "Óliver Atom", "Más goles marcados por partido", "Goles", false, false],
+    ["goles_recibidos", "Benji Price", "Menos goles recibidos por partido", "Goles", false, true],
+    ["pases", "Tom Baker", "Más pases completados por partido", "Pases", false, false],
+    ["goles_especiales", "Mark Lenders", "Más goles de tiro especial por partido", "Goles", false, false],
+    ["especiales_detenidos", "Ed Warner", "Más tiros especiales detenidos por partido", "Paradas", false, false],
+    ["robos", "Bruce Harper", "Más robos de posesión por partido", "Robos", false, false],
+    ["menos_tarjetas", "Julian Ross", "Equipo más limpio", "Puntos", true, true],
+    ["mas_tarjetas", "Ralph Peterson", "Equipo más marrullero", "Puntos", true, false],
   ];
   const generations = new WeakMap();
   const cached = new Map();
@@ -31,12 +31,11 @@
     return d;
   }
   function card(metric, rows) {
-    const [key,trophy,title,totalLabel,discipline,lowest]=metric;
+    const [key,trophy,title,totalLabel,discipline]=metric;
     const panel=el("section","statistics-card");
     const header=el("div","statistics-card-header");
-    header.append(el("h3","statistics-metric-title",title),el("p","statistics-trophy",`Trofeo ${trophy}`));
-    const ranking=el("p","statistics-order",discipline?(lowest?"Menor total de puntos":"Mayor total de puntos"):(lowest?"Menor promedio por partido":"Mayor promedio por partido"));
-    header.append(ranking);panel.append(header);
+    header.append(el("h3","statistics-metric-title",`Trofeo ${trophy}`),el("p","statistics-trophy",title));
+    panel.append(header);
     if(!Array.isArray(rows)||!rows.length) {
       panel.append(el("p","statistics-no-ranking","Aún no hay datos verificados."));return panel;
     }
@@ -53,7 +52,7 @@
       const tr=el("tr",row.puesto===1?"statistics-leader":"");
       tr.append(el("td","statistics-rank",row.puesto),el("td","statistics-team",row.nombre),el("td",null,row.partidos));
       if(discipline)tr.append(el("td",null,Number.isFinite(row.amarillas)?row.amarillas:"—"),el("td",null,Number.isFinite(row.rojas)?row.rojas:"—"));
-      tr.append(el("td",discipline?"statistics-value":"",row.total),el("td",discipline?"":"statistics-value",average.format(row.promedio)));
+      tr.append(el("td",null,row.total),el("td","statistics-value",average.format(row.promedio)));
       body.append(tr);
     }
     table.append(body);wrap.append(table);panel.append(wrap);return panel;
