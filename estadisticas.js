@@ -21,7 +21,8 @@
   }
   async function load(season) {
     if(cached.has(season))return cached.get(season);
-    const response=await fetch(`estadisticas/temporada-${season}.json`,{cache:"no-cache"});
+    const resource=season===2?"https://campeones-bga-api.luis-rosaperez.workers.dev/?statsPublic=2":`estadisticas/temporada-${season}.json`;
+    const response=await fetch(resource,{cache:"no-cache"});
     if(response.status===404)return null;
     if(!response.ok)throw Error("HTTP "+response.status);
     const d=await response.json();
@@ -57,8 +58,10 @@
     }
     table.append(body);wrap.append(table);panel.append(wrap);return panel;
   }
-  function renderScope(host, scope, goals, competition) {
-    const summary=el("p","statistics-summary",`${scope.partidos} partidos · ${scope.equipos} equipos`);
+  function renderScope(host, scope, goals, competition, updated) {
+    const live=Number.isInteger(scope.finalizados);
+    const summary=el("p","statistics-summary",live?`${scope.partidos} de ${scope.finalizados} partidos finalizados procesados · ${scope.equipos} equipos`:`${scope.partidos} partidos · ${scope.equipos} equipos`);
+    const status=live?el("p","statistics-method",(scope.partidos<scope.finalizados?"Datos provisionales: hay partidos pendientes de validar. ":"Todos los partidos finalizados detectados están procesados. ")+(updated&&Number.isFinite(Date.parse(updated))?"Actualización: "+new Date(updated).toLocaleString("es-ES",{timeZone:"Europe/Madrid"}):"")):null;
     const note=el("p","statistics-method",`Goles ${goals==="oficiales"?"del marcador oficial":"registrados"} · TA = amarillas (1 punto), TR = rojas (2 puntos). Prom. = promedio por partido.`);
     const grid=el("div","statistics-grid");
     for(const metric of metrics) {
@@ -68,7 +71,7 @@
     if(competition==="cup") {
       const eligibility=el("p","statistics-method","Solo optan a los trofeos los equipos con 3 o más partidos jugados.");
       host.replaceChildren(summary,note,eligibility,grid);
-    } else host.replaceChildren(summary,note,grid);
+    } else host.replaceChildren(summary,...(status?[status]:[]),note,grid);
   }
   async function render(host,season,competition) {
     if(!host)return;
@@ -94,10 +97,10 @@
         const opt=el("option",null,"Todas las divisiones");opt.value="general";select.append(opt);
         for(const k of keys){const o=el("option",null,`${k}ª División`);o.value=k;select.append(o);}
         label.append(select);bar.append(label);
-        select.addEventListener("change",()=>renderScope(content,scopes[select.value]||scopes.general,data.goles,competition));
+        select.addEventListener("change",()=>renderScope(content,scopes[select.value]||scopes.general,data.goles,competition,data.actualizado));
       }
       host.replaceChildren(bar,content);
-      renderScope(content,scopes.general,data.goles,competition);
+      renderScope(content,scopes.general,data.goles,competition,data.actualizado);
     } catch (error) {
       if(generations.get(host)===generation)message(host,"No se pudieron cargar las estadísticas. Vuelve a abrir la sección.");
     }
