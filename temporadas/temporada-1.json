@@ -3255,5 +3255,1139 @@
         }
       }
     }
+  },
+  "cup": {
+    "tournamentId": 617974,
+    "status": "archived",
+    "sourceSha256": "8868f3ec79b04835a86b6795629a7cce202f49874af875a6e2c8b25ac7369b4c",
+    "champion": {
+      "name": "genzotto_",
+      "team": "TOXIRIA",
+      "playerId": 84990611
+    },
+    "rounds": [
+      [
+        {
+          "a": {
+            "name": "l1b3rty",
+            "team": "Mark Liendres FC",
+            "playerId": 84914386
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Pocke11",
+            "team": "Piedrahíta",
+            "playerId": 85240146
+          },
+          "b": {
+            "name": "Serranito Deluxe",
+            "team": "SERRANITAZO TEAM",
+            "playerId": 90876622
+          },
+          "table": 942150838,
+          "status": "finished",
+          "score": [
+            6,
+            9
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "TonioBanana",
+            "team": "Banana FC",
+            "playerId": 99666376
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "murciegalo100",
+            "team": "SAN FRANCIS",
+            "playerId": 93220946
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Amilca",
+            "team": "FC Barcino",
+            "playerId": 84108926
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Calajan777",
+            "team": "Furano FC",
+            "playerId": 94696579
+          },
+          "b": {
+            "name": "javimuzzic",
+            "team": "Muzzic FC",
+            "playerId": 84798691
+          },
+          "table": 942151838,
+          "status": "finished",
+          "score": [
+            3,
+            0
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": true,
+          "endgameReason": "abandon_by_tournamenttimeout"
+        },
+        {
+          "a": {
+            "name": "Galadan_",
+            "team": "Deportivo Valdevacas",
+            "playerId": 95557191
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "javi_onetti",
+            "team": "HARITOS",
+            "playerId": 85324535
+          },
+          "b": {
+            "name": "Rafajam86",
+            "team": "UD DE COJOS",
+            "playerId": 92120598
+          },
+          "table": 942153838,
+          "status": "finished",
+          "score": [
+            5,
+            6
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "pmp",
+            "team": "REAL SOCIEDAD",
+            "playerId": 83967779
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Belce84_",
+            "team": "Me Falla el Corazon",
+            "playerId": 98419995
+          },
+          "b": {
+            "name": "Sempresereno",
+            "team": "Katanazo FC",
+            "playerId": 85491712
+          },
+          "table": 942154838,
+          "status": "finished",
+          "score": [
+            6,
+            5
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "alruhi",
+            "team": "MODERNONIA FC",
+            "playerId": 86624394
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Rob Avi",
+            "team": "Paketón",
+            "playerId": 89471559
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Pysic",
+            "team": "Rápido de Bouzas FC",
+            "playerId": 84634991
+          },
+          "b": {
+            "name": "radikalgyn",
+            "team": "Var y a casa",
+            "playerId": 98153487
+          },
+          "table": 942156838,
+          "status": "finished",
+          "score": [
+            3,
+            0
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": true,
+          "endgameReason": "abandon_by_tournamenttimeout"
+        },
+        {
+          "a": {
+            "name": "alvarito_rip",
+            "team": "Fantasy Team",
+            "playerId": 99672611
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Azzipp",
+            "team": "Twisted Reality",
+            "playerId": 88781251
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Mareal",
+            "team": "TFT",
+            "playerId": 84928363
+          },
+          "b": {
+            "name": "Datoro79",
+            "team": "FC Datoro79",
+            "playerId": 94973676
+          },
+          "table": 942157838,
+          "status": "finished",
+          "score": [
+            10,
+            8
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "NausicaaValle",
+            "team": "CORLEONE FC",
+            "playerId": 99644862
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Jaime_2386",
+            "team": "La Raya Vallecana",
+            "playerId": 97249100
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "David-CT",
+            "team": "REAL DREAMS",
+            "playerId": 84801803
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "SaKio",
+            "team": "Pacharan FC",
+            "playerId": 83849025
+          },
+          "b": {
+            "name": "JBCat",
+            "team": "FC Cat",
+            "playerId": 86149888
+          },
+          "table": 942158838,
+          "status": "finished",
+          "score": [
+            3,
+            0
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": true,
+          "endgameReason": "abandon_by_tournamenttimeout"
+        },
+        {
+          "a": {
+            "name": "alcapa7",
+            "team": "Alcapas FC",
+            "playerId": 94721597
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "santi21gc",
+            "team": "Pío Pío Lpgc",
+            "playerId": 93730561
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "javiblancosinger",
+            "team": "Wakabayashi's",
+            "playerId": 98154323
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Stoicakovic",
+            "team": "YOTSUGI FC",
+            "playerId": 13361021
+          },
+          "b": {
+            "name": "riribar",
+            "team": "AMUNT VCF",
+            "playerId": 98947322
+          },
+          "table": 942151938,
+          "status": "finished",
+          "score": [
+            9,
+            6
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "mitxelino",
+            "team": "Esteagua de Solares",
+            "playerId": 94005507
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Sergio_Raijin",
+            "team": "FC Sergio_Raijin",
+            "playerId": 93152920
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Zaoras",
+            "team": "ANTANASIO FC",
+            "playerId": 86727958
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "Garban",
+            "team": "FC Garban",
+            "playerId": 85484481
+          },
+          "b": {
+            "name": "merifa",
+            "team": "Los Vulanicos",
+            "playerId": 97866860
+          },
+          "table": 942152938,
+          "status": "finished",
+          "score": [
+            0,
+            3
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": true,
+          "endgameReason": "abandon_by_tournamenttimeout"
+        },
+        {
+          "a": {
+            "name": "Membarak",
+            "team": "Ínter Mitente CF",
+            "playerId": 84153805
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        },
+        {
+          "a": {
+            "name": "DaniMassaro",
+            "team": "Derry FC",
+            "playerId": 96849599
+          },
+          "b": null,
+          "status": "bye",
+          "winner": "a"
+        }
+      ],
+      [
+        {
+          "a": {
+            "name": "l1b3rty",
+            "team": "Mark Liendres FC",
+            "playerId": 84914386
+          },
+          "b": {
+            "name": "Serranito Deluxe",
+            "team": "SERRANITAZO TEAM",
+            "playerId": 90876622
+          },
+          "table": 949180245,
+          "status": "finished",
+          "score": [
+            4,
+            5
+          ],
+          "winner": "b",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "TonioBanana",
+            "team": "Banana FC",
+            "playerId": 99666376
+          },
+          "b": {
+            "name": "murciegalo100",
+            "team": "SAN FRANCIS",
+            "playerId": 93220946
+          },
+          "table": 942153938,
+          "status": "finished",
+          "score": [
+            5,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Amilca",
+            "team": "FC Barcino",
+            "playerId": 84108926
+          },
+          "b": {
+            "name": "Calajan777",
+            "team": "Furano FC",
+            "playerId": 94696579
+          },
+          "table": 950050059,
+          "status": "finished",
+          "score": [
+            5,
+            6
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Galadan_",
+            "team": "Deportivo Valdevacas",
+            "playerId": 95557191
+          },
+          "b": {
+            "name": "Rafajam86",
+            "team": "UD DE COJOS",
+            "playerId": 92120598
+          },
+          "table": 946416764,
+          "status": "finished",
+          "score": [
+            3,
+            4
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "pmp",
+            "team": "REAL SOCIEDAD",
+            "playerId": 83967779
+          },
+          "b": {
+            "name": "Belce84_",
+            "team": "Me Falla el Corazon",
+            "playerId": 98419995
+          },
+          "table": 944434053,
+          "status": "finished",
+          "score": [
+            9,
+            8
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "alruhi",
+            "team": "MODERNONIA FC",
+            "playerId": 86624394
+          },
+          "b": {
+            "name": "Rob Avi",
+            "team": "Paketón",
+            "playerId": 89471559
+          },
+          "table": 942157938,
+          "status": "finished",
+          "score": [
+            6,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "b": {
+            "name": "Pysic",
+            "team": "Rápido de Bouzas FC",
+            "playerId": 84634991
+          },
+          "table": 950057125,
+          "status": "finished",
+          "score": [
+            6,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "alvarito_rip",
+            "team": "Fantasy Team",
+            "playerId": 99672611
+          },
+          "b": {
+            "name": "Azzipp",
+            "team": "Twisted Reality",
+            "playerId": 88781251
+          },
+          "table": 942150048,
+          "status": "finished",
+          "score": [
+            5,
+            9
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "b": {
+            "name": "Mareal",
+            "team": "TFT",
+            "playerId": 84928363
+          },
+          "table": 949610729,
+          "status": "finished",
+          "score": [
+            6,
+            6
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "NausicaaValle",
+            "team": "CORLEONE FC",
+            "playerId": 99644862
+          },
+          "b": {
+            "name": "Jaime_2386",
+            "team": "La Raya Vallecana",
+            "playerId": 97249100
+          },
+          "table": 942153048,
+          "status": "finished",
+          "score": [
+            5,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "David-CT",
+            "team": "REAL DREAMS",
+            "playerId": 84801803
+          },
+          "b": {
+            "name": "SaKio",
+            "team": "Pacharan FC",
+            "playerId": 83849025
+          },
+          "table": 950051427,
+          "status": "finished",
+          "score": [
+            8,
+            6
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "alcapa7",
+            "team": "Alcapas FC",
+            "playerId": 94721597
+          },
+          "b": {
+            "name": "santi21gc",
+            "team": "Pío Pío Lpgc",
+            "playerId": 93730561
+          },
+          "table": 942155048,
+          "status": "finished",
+          "score": [
+            7,
+            1
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "javiblancosinger",
+            "team": "Wakabayashi's",
+            "playerId": 98154323
+          },
+          "b": {
+            "name": "Stoicakovic",
+            "team": "YOTSUGI FC",
+            "playerId": 13361021
+          },
+          "table": 945765004,
+          "status": "finished",
+          "score": [
+            7,
+            6
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "mitxelino",
+            "team": "Esteagua de Solares",
+            "playerId": 94005507
+          },
+          "b": {
+            "name": "Sergio_Raijin",
+            "team": "FC Sergio_Raijin",
+            "playerId": 93152920
+          },
+          "table": 942157048,
+          "status": "finished",
+          "score": [
+            3,
+            5
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Zaoras",
+            "team": "ANTANASIO FC",
+            "playerId": 86727958
+          },
+          "b": {
+            "name": "merifa",
+            "team": "Los Vulanicos",
+            "playerId": 97866860
+          },
+          "table": 950056915,
+          "status": "finished",
+          "score": [
+            7,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Membarak",
+            "team": "Ínter Mitente CF",
+            "playerId": 84153805
+          },
+          "b": {
+            "name": "DaniMassaro",
+            "team": "Derry FC",
+            "playerId": 96849599
+          },
+          "table": 942159048,
+          "status": "finished",
+          "score": [
+            4,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        }
+      ],
+      [
+        {
+          "a": {
+            "name": "Serranito Deluxe",
+            "team": "SERRANITAZO TEAM",
+            "playerId": 90876622
+          },
+          "b": {
+            "name": "TonioBanana",
+            "team": "Banana FC",
+            "playerId": 99666376
+          },
+          "table": 954294682,
+          "status": "finished",
+          "score": [
+            4,
+            3
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Calajan777",
+            "team": "Furano FC",
+            "playerId": 94696579
+          },
+          "b": {
+            "name": "Rafajam86",
+            "team": "UD DE COJOS",
+            "playerId": 92120598
+          },
+          "table": 952994600,
+          "status": "finished",
+          "score": [
+            5,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "pmp",
+            "team": "REAL SOCIEDAD",
+            "playerId": 83967779
+          },
+          "b": {
+            "name": "alruhi",
+            "team": "MODERNONIA FC",
+            "playerId": 86624394
+          },
+          "table": 949688050,
+          "status": "finished",
+          "score": [
+            6,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "b": {
+            "name": "Azzipp",
+            "team": "Twisted Reality",
+            "playerId": 88781251
+          },
+          "table": 954628258,
+          "status": "finished",
+          "score": [
+            6,
+            3
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "b": {
+            "name": "NausicaaValle",
+            "team": "CORLEONE FC",
+            "playerId": 99644862
+          },
+          "table": 950958465,
+          "status": "finished",
+          "score": [
+            5,
+            3
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "David-CT",
+            "team": "REAL DREAMS",
+            "playerId": 84801803
+          },
+          "b": {
+            "name": "alcapa7",
+            "team": "Alcapas FC",
+            "playerId": 94721597
+          },
+          "table": 956098211,
+          "status": "finished",
+          "score": [
+            5,
+            8
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "javiblancosinger",
+            "team": "Wakabayashi's",
+            "playerId": 98154323
+          },
+          "b": {
+            "name": "Sergio_Raijin",
+            "team": "FC Sergio_Raijin",
+            "playerId": 93152920
+          },
+          "table": 947262598,
+          "status": "finished",
+          "score": [
+            3,
+            6
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Zaoras",
+            "team": "ANTANASIO FC",
+            "playerId": 86727958
+          },
+          "b": {
+            "name": "Membarak",
+            "team": "Ínter Mitente CF",
+            "playerId": 84153805
+          },
+          "table": 951456594,
+          "status": "finished",
+          "score": [
+            5,
+            4
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        }
+      ],
+      [
+        {
+          "a": {
+            "name": "Serranito Deluxe",
+            "team": "SERRANITAZO TEAM",
+            "playerId": 90876622
+          },
+          "b": {
+            "name": "Calajan777",
+            "team": "Furano FC",
+            "playerId": 94696579
+          },
+          "table": 955647010,
+          "status": "finished",
+          "score": [
+            6,
+            5
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "pmp",
+            "team": "REAL SOCIEDAD",
+            "playerId": 83967779
+          },
+          "b": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "table": 956539624,
+          "status": "finished",
+          "score": [
+            2,
+            4
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "b": {
+            "name": "alcapa7",
+            "team": "Alcapas FC",
+            "playerId": 94721597
+          },
+          "table": 962611487,
+          "status": "finished",
+          "score": [
+            5,
+            2
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "Sergio_Raijin",
+            "team": "FC Sergio_Raijin",
+            "playerId": 93152920
+          },
+          "b": {
+            "name": "Zaoras",
+            "team": "ANTANASIO FC",
+            "playerId": 86727958
+          },
+          "table": 952752777,
+          "status": "finished",
+          "score": [
+            3,
+            8
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        }
+      ],
+      [
+        {
+          "a": {
+            "name": "Serranito Deluxe",
+            "team": "SERRANITAZO TEAM",
+            "playerId": 90876622
+          },
+          "b": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "table": 962661773,
+          "status": "finished",
+          "score": [
+            5,
+            7
+          ],
+          "winner": "b",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        },
+        {
+          "a": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "b": {
+            "name": "Zaoras",
+            "team": "ANTANASIO FC",
+            "playerId": 86727958
+          },
+          "table": 967256720,
+          "status": "finished",
+          "score": [
+            5,
+            3
+          ],
+          "winner": "a",
+          "overtimePlayed": false,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        }
+      ],
+      [
+        {
+          "a": {
+            "name": "Turrutu",
+            "team": "Tarupidos",
+            "playerId": 97831998
+          },
+          "b": {
+            "name": "genzotto_",
+            "team": "TOXIRIA",
+            "playerId": 84990611
+          },
+          "table": 968543805,
+          "status": "finished",
+          "score": [
+            5,
+            5
+          ],
+          "winner": "b",
+          "overtimePlayed": true,
+          "assignedByTime": false,
+          "endgameReason": "normal_end"
+        }
+      ]
+    ]
   }
 }

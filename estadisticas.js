@@ -57,12 +57,18 @@
     }
     table.append(body);wrap.append(table);panel.append(wrap);return panel;
   }
-  function renderScope(host, scope, goals) {
+  function renderScope(host, scope, goals, competition) {
     const summary=el("p","statistics-summary",`${scope.partidos} partidos · ${scope.equipos} equipos`);
     const note=el("p","statistics-method",`Goles ${goals==="oficiales"?"del marcador oficial":"registrados"} · TA = amarillas (1 punto), TR = rojas (2 puntos). Prom. = promedio por partido.`);
     const grid=el("div","statistics-grid");
-    for(const metric of metrics)grid.append(card(metric,scope.rankings?.[metric[0]]));
-    host.replaceChildren(summary,note,grid);
+    for(const metric of metrics) {
+      const rows=scope.rankings?.[metric[0]];
+      grid.append(card(metric,competition==="cup" && Array.isArray(rows) ? rows.filter(row=>row.partidos>=3) : rows));
+    }
+    if(competition==="cup") {
+      const eligibility=el("p","statistics-method","Solo optan a los trofeos los equipos con 3 o más partidos jugados.");
+      host.replaceChildren(summary,note,eligibility,grid);
+    } else host.replaceChildren(summary,note,grid);
   }
   async function render(host,season,competition) {
     if(!host)return;
@@ -88,10 +94,10 @@
         const opt=el("option",null,"Todas las divisiones");opt.value="general";select.append(opt);
         for(const k of keys){const o=el("option",null,`${k}ª División`);o.value=k;select.append(o);}
         label.append(select);bar.append(label);
-        select.addEventListener("change",()=>renderScope(content,scopes[select.value]||scopes.general,data.goles));
+        select.addEventListener("change",()=>renderScope(content,scopes[select.value]||scopes.general,data.goles,competition));
       }
       host.replaceChildren(bar,content);
-      renderScope(content,scopes.general,data.goles);
+      renderScope(content,scopes.general,data.goles,competition);
     } catch (error) {
       if(generations.get(host)===generation)message(host,"No se pudieron cargar las estadísticas. Vuelve a abrir la sección.");
     }
